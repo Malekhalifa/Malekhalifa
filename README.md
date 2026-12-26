@@ -5,7 +5,7 @@
 ---
 
 <!-- usage-badges:start -->
-<img src="./files/pixel-tokens-30d-sm.svg" alt="5.11B tokens in the last 30 days" /> <img src="./files/pixel-api-30d-sm.svg" alt="$486 API-equivalent in the last 30 days" /> <img src="./files/pixel-streak-sm.svg" alt="0-day active streak" />
+<img src="./files/pixel-tokens-30d-sm.svg" alt="4.96B tokens in the last 30 days" /> <img src="./files/pixel-api-30d-sm.svg" alt="$391 API-equivalent in the last 30 days" /> <img src="./files/pixel-streak-sm.svg" alt="0-day active streak" />
 <!-- usage-badges:end -->
 
 <img src="./files/claude-code-badge.svg" alt="Claude Code" /> <img src="./files/codex-badge.svg" alt="Codex" /> <img src="./files/opencode-badge.svg" alt="OpenCode" /> ![Python](https://img.shields.io/badge/Python-14354C.svg?logo=python&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6.svg?logo=typescript&logoColor=white) ![PHP](https://img.shields.io/badge/PHP-777BB4.svg?logo=php&logoColor=white)
@@ -21,9 +21,9 @@ My Day-to-Day Token Usage:
 ![token-bar](./files/token-tokens.svg)
 
 <!-- usage:start -->
-<sub>Last 30 days from T3 Code's usage scan (Nov 26 – Dec 25, 2026 UTC): 5.11B tokens across Claude Code, Codex and OpenCode; $486 API-equivalent and ≈$5.4K cache-read savings. 14 active days · 0-day streak.</sub>
+<sub>Last 30 days from T3 Code's usage scan (Nov 27 – Dec 26, 2026 UTC): 4.96B tokens across Claude Code, Codex and OpenCode; $391 API-equivalent and ≈$4.9K cache-read savings. 13 active days · 0-day streak.</sub>
 
-<sub>Top models: DeepSeek V4.1 Flash 4.06B · GPT-6.3 Astra 357M · Claude Opus 5.5 348M · GPT-6 Luna 167M · Claude Sonnet 5.5 84M.</sub>
+<sub>Top models: DeepSeek V4.1 Flash 4.06B · GPT-6.3 Astra 357M · Claude Opus 5.5 203M · GPT-6 Luna 167M · Claude Sonnet 5.5 80M.</sub>
 <!-- usage:end -->
 
 ### 🧪 Sift · Honest testing for trading ideas
@@ -47,7 +47,7 @@ Final-year project at **ISET Rades**: a full-stack platform where a **six-step A
 ### Project Shelf
 
 <!-- github-stats:start -->
-9 public repos · 7 stars · 816 contributions in the last year.
+9 public repos · 7 stars · 817 contributions in the last year.
 <!-- github-stats:end -->
 
 | ⚡️ | Project | ⚡️ | Project | ⚡️ | Project |
