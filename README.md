@@ -4,17 +4,38 @@
 
 ---
 
+I'm Malek, an IT student and self-taught developer in Radès, Tunisia. I work on **data correctness, quantitative research and developer tools**. I like finding the cases where code runs cleanly and the result is still wrong.
+
+## 🧪 [Sift](https://github.com/Malekhalifa/sift) · Testing trading ideas
+
+**17 ideas tested. None passed.** One opening-range breakout strategy looked promising until I repeated the test on 50 fresh stocks. The average result per trade went from a small gain to a loss.
+
+I built Sift in Python to make those checks repeatable. I write down the rules before each test, account for trading costs and compare results with the market. The 2025+ holdout stayed untouched. No real money was traded.
+
+[Explore the code](https://github.com/Malekhalifa/sift) · [See all 17 results](https://github.com/Malekhalifa/sift#all-results) · [Read the paper (PDF)](https://github.com/Malekhalifa/sift/blob/main/docs/Trading-Research-Findings.pdf)
+
+## Open-source contributions
+
+Two of my changes have merged into [SQLFluff](https://github.com/sqlfluff/sqlfluff), a SQL linter and formatter.
+
+- **[SparkSQL variable support · #9660](https://github.com/sqlfluff/sqlfluff/pull/9660)** — SQLFluff can now parse expressions like `WHERE bar IN ${foo}`. I also added regression tests to catch the fixer inserting `AS` inside a function call. [Why unchanged SQL can hide a parser bug](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sparksql-variables.md)
+- **[URL-only comments · #9661](https://github.com/sqlfluff/sqlfluff/pull/9661)** — Teams can exempt standalone links from line-length checks while keeping the checks for prose and SQL. [How the rule handles templates and trailing comments](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sqlfluff-url-comments.md)
+
+### <img src="./files/icon-qualitylab.svg" alt="QualityLab" width="22px" style="vertical-align: middle;" /> QualityLab
+
+Final-year project at **ISET Rades**: a full-stack platform where a **six-step Agno + Gemini pipeline** profiles a PostgreSQL database, runs Statistical, Structural and Relational validators in parallel, deduplicates and ranks findings, and turns them into SQL **fix cards**. Nothing touches the source database until a human approves a card; approved SQL runs in a transactional **sandbox copy** and the pipeline can be re-run to verify the score. The Angular 21 front end ships signals, Tailwind, dark/light themes and **English / French / Arabic** i18n; Django 5 + DRF, Celery and Redis run the backend. 88 stored run reports, ~6.4 min average run.
+
+[![Backend](https://img.shields.io/badge/backend-Django%205%20%2B%20DRF-0c4b33?logo=django&logoColor=white)](https://github.com/Malekhalifa/QualityLab-API) [![Frontend](https://img.shields.io/badge/frontend-Angular%2021-dd0031?logo=angular&logoColor=white)](https://github.com/Malekhalifa/QualityLab-UI) [![Pipeline](https://img.shields.io/badge/pipeline-6%20steps-1fa58f)](https://github.com/Malekhalifa/QualityLab-API#the-pipeline)
+
+### My development setup
+
+I use Claude Code, Codex and OpenCode in T3 Code on an 8 GB M1 MacBook Air.
+
 <!-- usage-badges:start -->
 <img src="./files/pixel-tokens-30d-sm.svg" alt="5.17B tokens in the last 30 days" /> <img src="./files/pixel-api-30d-sm.svg" alt="$706 API-equivalent in the last 30 days" /> <img src="./files/pixel-streak-sm.svg" alt="2-day active streak" />
 <!-- usage-badges:end -->
 
 <img src="./files/claude-code-badge.svg" alt="Claude Code" /> <img src="./files/codex-badge.svg" alt="Codex" /> <img src="./files/opencode-badge.svg" alt="OpenCode" /> ![Python](https://img.shields.io/badge/Python-14354C.svg?logo=python&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6.svg?logo=typescript&logoColor=white) ![PHP](https://img.shields.io/badge/PHP-777BB4.svg?logo=php&logoColor=white)
-
-IT student and self-taught developer in Rades, Tunisia — building **honest quant research** and **data-quality agent systems**. Also a heavy agent user who codes with Claude Code, Codex and OpenCode from T3 Code every day; currently squeezing all of it out of an **8 GB M1 MacBook Air**. Still passionate about **data engineering**, as always.
-
-> _I used to ship CRUD apps. Then I tested whether the trading bot actually works._ 😮‍💨
-
-My Day-to-Day Token Usage:
 
 ![token-card](./files/token-card.svg)
 
@@ -26,23 +47,11 @@ My Day-to-Day Token Usage:
 <sub>Top models: DeepSeek V4.1 Flash 4.06B · GPT-6.3 Astra 439M · Claude Opus 5 6 359M · GPT-6 Luna 168M · Kimi K3.1 Pro 51M.</sub>
 <!-- usage:end -->
 
-### 🧪 Sift · Honest testing for trading ideas
-
-Pre-registered research pipeline that tests short-term US stock strategies on free data — realistic costs, walk-forward tests, a trial registry, Deflated Sharpe and market-adjusted checks. The 2025+ holdout is locked in code. **17 ideas tested, 0 passed, $0 real money traded.**
-
-![Sift research: 17 tested, 0 passed](./files/sift-badge.svg) [![Tests](https://img.shields.io/badge/tests-872%20passing-2ea44f)](https://github.com/Malekhalifa/sift) [![Whitepaper](https://img.shields.io/badge/whitepaper-PDF-d95f02)](https://github.com/Malekhalifa/sift/blob/main/docs/Trading-Research-Findings.pdf) [![GitHub Repo](https://img.shields.io/badge/GitHub-Malekhalifa%2Fsift-181717?logo=github&logoColor=white)](https://github.com/Malekhalifa/sift)
-
 ### 🗺 Tech &amp; Interests Map
 
 ![Tech & Interests Map](./files/tech-map.svg)
 
 <sub>Daily driver: MacBook Air M1 · 8 GB unified memory · 4P + 4E cores · 7-core GPU · 256 GB SSD · 2560×1600 Retina · macOS 27.2.1.</sub>
-
-### <img src="./files/icon-qualitylab.svg" alt="QualityLab" width="22px" style="vertical-align: middle;" /> QualityLab
-
-Final-year project at **ISET Rades**: a full-stack platform where a **six-step Agno + Gemini pipeline** profiles a PostgreSQL database, runs Statistical, Structural and Relational validators in parallel, deduplicates and ranks findings, and turns them into SQL **fix cards**. Nothing touches the source database until a human approves a card; approved SQL runs in a transactional **sandbox copy** and the pipeline can be re-run to verify the score. The Angular 21 front end ships signals, Tailwind, dark/light themes and **English / French / Arabic** i18n; Django 5 + DRF, Celery and Redis run the backend. 88 stored run reports, ~6.4 min average run.
-
-[![Backend](https://img.shields.io/badge/backend-Django%205%20%2B%20DRF-0c4b33?logo=django&logoColor=white)](https://github.com/Malekhalifa/QualityLab-API) [![Frontend](https://img.shields.io/badge/frontend-Angular%2021-dd0031?logo=angular&logoColor=white)](https://github.com/Malekhalifa/QualityLab-UI) [![Pipeline](https://img.shields.io/badge/pipeline-6%20steps-1fa58f)](https://github.com/Malekhalifa/QualityLab-API#the-pipeline)
 
 ### Project Shelf
 
