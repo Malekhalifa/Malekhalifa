@@ -6,6 +6,11 @@ Reads the last 30 UTC days from the running T3 Code server via `t3 usage tokens`
 the pixel SVGs under files/, updates the generated README blocks, and commits +
 pushes only when something changed.
 
+The open-source section lists public pull requests to other people's repos.
+Their descriptions live in contributions.json, keyed by "owner/repo#number"; a
+pull request without one is listed by its title. "merged_text" optionally
+replaces "text" after the merge, and repos under "exclude" are never listed.
+
 Designed for a user LaunchAgent. Standard library only.
 """
 
@@ -27,6 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CHARTS = ROOT / "scripts" / "usage_charts"
 FILES = ROOT / "files"
 README = ROOT / "README.md"
+CONTRIBUTIONS = ROOT / "scripts" / "contributions.json"
 STATE = ROOT / ".git" / "profile-refresh-state.json"
 LOCK = ROOT / ".git" / "profile-refresh.lock"
 
@@ -305,7 +311,8 @@ def replace_block(text: str, start: str, end: str, body: str) -> str:
     pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
     if not pattern.search(text):
         raise RuntimeError(f"README markers missing: {start} / {end}")
-    return pattern.sub(f"{start}\n{body.strip()}\n{end}", text, count=1)
+    # A function, so backslashes in the body are not read as regex escapes.
+    return pattern.sub(lambda _: f"{start}\n{body.strip()}\n{end}", text, count=1)
 
 
 def usage_readme_blocks(summary: dict, facts: dict) -> tuple[str, str]:
@@ -362,6 +369,98 @@ def fetch_github_stats() -> str | None:
         )
     except Exception as exc:
         log(f"GitHub stats refresh skipped: {exc}")
+        return None
+
+
+def count_word(value: int) -> str:
+    words = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
+    return words[value] if value < len(words) else str(value)
+
+
+def pr_key(pr: dict) -> str:
+    return f"{pr['repository']['nameWithOwner']}#{pr['number']}"
+
+
+def plain_title(title: str) -> str:
+    """Turn a PR title into Markdown-safe text without its `fix(scope):` prefix."""
+    title = re.sub(r"^(feat|fix|docs|chore|ci|test|refactor|perf|build|style|revert)(\([^)]*\))?!?:\s*", "", title)
+    title = title[:1].upper() + title[1:]
+    # Keep `code spans` whole; escape Markdown characters everywhere else.
+    return re.sub(r"`[^`]+`|[\\`*_\[\]<>]", lambda m: m[0] if len(m[0]) > 1 else "\\" + m[0], title)
+
+
+def contributions_block(prs: list[dict], config: dict) -> str:
+    projects = config["projects"]
+
+    def project_name(pr: dict) -> str:
+        repo = pr["repository"]
+        return projects.get(repo["nameWithOwner"], {}).get("name", repo["name"])
+
+    def bullet(pr: dict, with_project: bool) -> str:
+        entry = config["pull_requests"].get(pr_key(pr), {})
+        title = entry.get("title") or plain_title(pr["title"])
+        text = entry.get("text")
+        if pr["state"] == "merged":
+            text = entry.get("merged_text", text)
+        prefix = f"{project_name(pr)}: " if with_project else ""
+        line = f"- **[{prefix}{title} · #{pr['number']}]({pr['url']})**"
+        return f"{line} — {text}" if text else line
+
+    listed = [pr for pr in prs if pr["repository"]["nameWithOwner"] not in config["exclude"]]
+    merged = sorted((pr for pr in listed if pr["state"] == "merged"), key=lambda pr: pr["closedAt"], reverse=True)
+    waiting = sorted(
+        (pr for pr in listed if pr["state"] == "open" and not pr["isDraft"]),
+        key=lambda pr: pr["createdAt"],
+        reverse=True,
+    )
+    if not merged and not waiting:
+        raise RuntimeError("no pull requests to list")
+
+    parts = []
+    if merged:
+        links = {}
+        for pr in merged:
+            repo = pr["repository"]["nameWithOwner"]
+            links[repo] = (f"[{project_name(pr)}](https://github.com/{repo})", projects.get(repo, {}).get("about"))
+        if len(links) == 1:
+            [(link, about)] = links.values()
+            names = f"{link}, {about}" if about else link
+        else:
+            items = [f"{link} ({about})" if about else link for link, about in links.values()]
+            names = f"{', '.join(items[:-1])} and {items[-1]}"
+        verb = "has" if len(merged) == 1 else "have"
+        parts.append(f"{count_word(len(merged)).capitalize()} of my changes {verb} merged into {names}.")
+        parts.append("\n".join(bullet(pr, len(links) > 1) for pr in merged))
+    if waiting:
+        more = " more" if merged else ""
+        noun = "pull request is" if len(waiting) == 1 else "pull requests are"
+        parts.append(f"{count_word(len(waiting)).capitalize()}{more} {noun} open and not merged yet.")
+        parts.append("\n".join(bullet(pr, True) for pr in waiting))
+    return "\n\n".join(parts)
+
+
+def fetch_contributions() -> str | None:
+    gh = shutil.which("gh") or "/opt/homebrew/bin/gh"
+    try:
+        config = json.loads(CONTRIBUTIONS.read_text())
+        result = run(
+            [
+                gh, "search", "prs", "--author", "Malekhalifa", "--visibility", "public", "--limit", "1000",
+                "--json", "number,title,state,isDraft,url,createdAt,closedAt,repository",
+                "--", "-user:Malekhalifa",
+            ],
+            timeout=60,
+        )
+        if result.returncode != 0:
+            raise RuntimeError((result.stderr or result.stdout).strip()[:500])
+        prs = json.loads(result.stdout)
+        block = contributions_block(prs, config)
+        for pr in prs:
+            if f"]({pr['url']})**" in block and pr_key(pr) not in config["pull_requests"]:
+                log(f"{pr_key(pr)} has no description in contributions.json; listed by its title")
+        return block
+    except Exception as exc:
+        log(f"Open-source contributions refresh skipped: {exc}")
         return None
 
 
@@ -457,6 +556,14 @@ def main() -> int:
                 "<!-- github-stats:start -->",
                 "<!-- github-stats:end -->",
                 github_stats,
+            )
+        contributions = fetch_contributions()
+        if contributions:
+            new_readme = replace_block(
+                new_readme,
+                "<!-- contributions:start -->",
+                "<!-- contributions:end -->",
+                contributions,
             )
 
         # Validate before writing anything.

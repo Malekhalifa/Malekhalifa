@@ -1,0 +1,39 @@
+{
+  "exclude": ["Tayss1r/Training_Platform"],
+  "projects": {
+    "sqlfluff/sqlfluff": {"name": "SQLFluff", "about": "a SQL linter and formatter"},
+    "marimo-team/marimo": {"name": "marimo", "about": "a Python notebook"},
+    "pingdotgg/t3code": {"name": "T3 Code", "about": "an app for running coding agents"}
+  },
+  "pull_requests": {
+    "sqlfluff/sqlfluff#9660": {
+      "title": "SparkSQL variable support",
+      "text": "SQLFluff can now parse expressions like `WHERE bar IN ${foo}`. I also added regression tests to catch the fixer inserting `AS` inside a function call. [Why unchanged SQL can hide a parser bug](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sparksql-variables.md)"
+    },
+    "sqlfluff/sqlfluff#9661": {
+      "title": "URL-only comments",
+      "text": "Teams can exempt standalone links from line-length checks while keeping the checks for prose and SQL. [How the rule handles templates and trailing comments](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sqlfluff-url-comments.md)"
+    },
+    "sqlfluff/sqlfluff#9772": {
+      "title": "ClickHouse string values",
+      "text": "Stops an automatic fix from removing the quotes around strings, which turned `DROP PARTITION 'JP'` into `DROP PARTITION JP`."
+    },
+    "sqlfluff/sqlfluff#9771": {
+      "title": "`USING` to `ON` joins",
+      "text": "Flags PostgreSQL and DuckDB joins that can't be safely rewritten with `ON`, instead of turning them into broken SQL."
+    },
+    "sqlfluff/sqlfluff#9760": {
+      "title": "case-insensitive ignore patterns",
+      "text": "Makes `.sqlfluffignore` ignore case on Windows and macOS, where `DATABASE/skip.sql` and `database/skip.sql` are usually the same file."
+    },
+    "marimo-team/marimo#12585": {
+      "title": "relative imports in autoreload",
+      "text": "Lets the Python notebook notice edits to files that a module loads with `from . import x`, so it marks the affected cells as stale. Absolute imports already worked."
+    },
+    "pingdotgg/t3code#64738": {
+      "title": "skills and MCP servers per thread",
+      "text": "Proposes a read-only list of the skills and MCP servers enabled for a thread, on web, desktop and mobile.",
+      "merged_text": "Adds a read-only list of the skills and MCP servers enabled for a thread, on web, desktop and mobile."
+    }
+  }
+}

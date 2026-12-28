@@ -16,18 +16,20 @@ I built Sift in Python to make those checks repeatable. I write down the rules b
 
 ## Open-source contributions
 
+<!-- contributions:start -->
 Two of my changes have merged into [SQLFluff](https://github.com/sqlfluff/sqlfluff), a SQL linter and formatter.
 
 - **[SparkSQL variable support · #9660](https://github.com/sqlfluff/sqlfluff/pull/9660)** — SQLFluff can now parse expressions like `WHERE bar IN ${foo}`. I also added regression tests to catch the fixer inserting `AS` inside a function call. [Why unchanged SQL can hide a parser bug](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sparksql-variables.md)
 - **[URL-only comments · #9661](https://github.com/sqlfluff/sqlfluff/pull/9661)** — Teams can exempt standalone links from line-length checks while keeping the checks for prose and SQL. [How the rule handles templates and trailing comments](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sqlfluff-url-comments.md)
 
-Five more pull requests are open and waiting for review.
+Five more pull requests are open and not merged yet.
 
+- **[marimo: relative imports in autoreload · #12585](https://github.com/marimo-team/marimo/pull/12585)** — Lets the Python notebook notice edits to files that a module loads with `from . import x`, so it marks the affected cells as stale. Absolute imports already worked.
 - **[SQLFluff: ClickHouse string values · #9772](https://github.com/sqlfluff/sqlfluff/pull/9772)** — Stops an automatic fix from removing the quotes around strings, which turned `DROP PARTITION 'JP'` into `DROP PARTITION JP`.
 - **[SQLFluff: `USING` to `ON` joins · #9771](https://github.com/sqlfluff/sqlfluff/pull/9771)** — Flags PostgreSQL and DuckDB joins that can't be safely rewritten with `ON`, instead of turning them into broken SQL.
 - **[SQLFluff: case-insensitive ignore patterns · #9760](https://github.com/sqlfluff/sqlfluff/pull/9760)** — Makes `.sqlfluffignore` ignore case on Windows and macOS, where `DATABASE/skip.sql` and `database/skip.sql` are usually the same file.
-- **[marimo: relative imports in autoreload · #12585](https://github.com/marimo-team/marimo/pull/12585)** — Lets the Python notebook notice edits to files that a module loads with `from . import x`, so it marks the affected cells as stale. Absolute imports already worked.
 - **[T3 Code: skills and MCP servers per thread · #64738](https://github.com/pingdotgg/t3code/pull/64738)** — Proposes a read-only list of the skills and MCP servers enabled for a thread, on web, desktop and mobile.
+<!-- contributions:end -->
 
 ### <img src="./files/icon-qualitylab.svg" alt="QualityLab" width="22px" style="vertical-align: middle;" /> QualityLab
 
