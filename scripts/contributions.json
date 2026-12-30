@@ -6,6 +6,10 @@
     "pingdotgg/t3code": {"name": "T3 Code", "about": "an app for running coding agents"}
   },
   "pull_requests": {
+    "sqlfluff/sqlfluff#9851": {
+      "title": "Databricks variables",
+      "text": "Extends my SparkSQL variable support to Databricks, so `IN ${ids}` parses and the fixer no longer turns `INTERVAL ${n} DAYS` into `INTERVAL ${n} AS DAYS`."
+    },
     "sqlfluff/sqlfluff#9848": {
       "title": "Case-insensitive ignore patterns in Rust",
       "text": "Makes the Rust engine respect the ignore-case option I added in #9760. Before, `parse` could read files that the Python engine skips."
