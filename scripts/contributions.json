@@ -3,9 +3,30 @@
   "projects": {
     "sqlfluff/sqlfluff": {"name": "SQLFluff", "about": "a SQL linter and formatter", "colour": "orange"},
     "marimo-team/marimo": {"name": "marimo", "about": "a Python notebook", "colour": "blue"},
-    "pingdotgg/t3code": {"name": "T3 Code", "about": "an app for running coding agents", "colour": "purple"}
+    "pingdotgg/t3code": {"name": "T3 Code", "about": "an app for running coding agents", "colour": "purple"},
+    "dbcli/mycli": {"name": "mycli", "about": "a MySQL command-line client", "colour": "green"}
   },
   "pull_requests": {
+    "marimo-team/marimo#12623": {
+      "title": "stack traces when an export fails",
+      "kind": "ignored",
+      "text": "Prints the full stack trace when a cell fails during `marimo export html`. Before, CI logs showed only the error message, with no line number."
+    },
+    "marimo-team/marimo#12622": {
+      "title": "date limits for typed dates",
+      "kind": "ignored",
+      "text": "Makes the date widgets apply `start` and `stop` to typed dates, not only to the calendar. An out-of-range date shows an error, and Python keeps the last valid one."
+    },
+    "dbcli/mycli#2685": {
+      "title": "your own colours in history search",
+      "kind": "ignored",
+      "text": "Makes the history search preview use the `sql.*` colours from `.myclirc`, so queries look the same there as at the prompt."
+    },
+    "dbcli/mycli#2684": {
+      "title": "`--format` with `\\G;`",
+      "kind": "ignored",
+      "text": "Keeps CSV, TSV and table output when a query run with `--execute` ends in `\\G;`. The extra semicolon used to switch it to vertical output."
+    },
     "sqlfluff/sqlfluff#9853": {
       "title": "Postgres prefix operators",
       "kind": "parse",
