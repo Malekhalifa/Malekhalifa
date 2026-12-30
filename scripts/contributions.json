@@ -4,9 +4,15 @@
     "sqlfluff/sqlfluff": {"name": "SQLFluff", "about": "a SQL linter and formatter", "colour": "orange"},
     "marimo-team/marimo": {"name": "marimo", "about": "a Python notebook", "colour": "blue"},
     "pingdotgg/t3code": {"name": "T3 Code", "about": "an app for running coding agents", "colour": "purple"},
-    "dbcli/mycli": {"name": "mycli", "about": "a MySQL command-line client", "colour": "green"}
+    "dbcli/mycli": {"name": "mycli", "about": "a MySQL command-line client", "colour": "green"},
+    "psf/black": {"name": "Black", "about": "a Python code formatter", "colour": "yellow"}
   },
   "pull_requests": {
+    "psf/black#6058": {
+      "title": "crash on long `await` assignments",
+      "kind": "crash",
+      "text": "Fixes a crash with `--skip-magic-trailing-comma` on long lines like `a[0], b = await (c)`, where a second formatting pass gave different code than the first."
+    },
     "marimo-team/marimo#12623": {
       "title": "stack traces when an export fails",
       "kind": "ignored",
