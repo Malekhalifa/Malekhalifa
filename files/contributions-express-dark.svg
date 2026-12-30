@@ -1,11 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="302" viewBox="0 0 880 302" role="img" aria-label="Bug trains, one per repo. SQLFluff: 6 merged, 2 in review; T3 Code: 1 in review; marimo: 1 in review">
 <title>Bug trains, one per repo. SQLFluff: 6 merged, 2 in review; T3 Code: 1 in review; marimo: 1 in review</title>
-<style>svg{--paper:#1b1b19;--ink:#faf9f5;--muted:#a5a399;--orange:#db7448;--blue:#5b95d6;--purple:#a874cc;--green:#93a878;--yellow:#e3b341;--red:#dd6c68;--on:#141413;--glass:#33506f;--window:#141413;--platform:#57544a;font-family:Poppins,Arial,"Helvetica Neue",sans-serif}
-text{fill:var(--ink)}.m{fill:var(--muted)}.on{fill:var(--on);font-weight:600}.on-yellow{fill:#141413;font-weight:600}
-.hop{animation:hop 2.4s ease-in-out infinite}.h1{animation-delay:.3s}.h2{animation-delay:.6s}
-@keyframes hop{0%,80%,100%{transform:translateY(0)}90%{transform:translateY(-1px)}}
-@media (prefers-reduced-motion:reduce){.hop{animation:none}}
-</style>
+<style>svg{--paper:#1b1b19;--ink:#faf9f5;--muted:#a5a399;--orange:#db7448;--blue:#5b95d6;--purple:#a874cc;--green:#93a878;--yellow:#e3b341;--red:#dd6c68;--on:#141413;--glass:#33506f;--window:#141413;--plaster:#d3cebf;--platform:#57544a;--wall:#3a3833;--roof:#6b675d;--off:#1f1e1c;--smoke:#33312c;--grid:#2f2e2a;--sun:#e8e4d4;--star:#8d897c;--sea:#16232f;--wave:#2f4a62;--sand:#75663f;--grass:#2e3823;--leaf:#6f8554;--trunk:#7d5a42;font-family:Poppins,Arial,"Helvetica Neue",sans-serif}text{fill:var(--ink)}.m{fill:var(--muted)}.b{font-weight:600}.on{fill:var(--on);font-weight:600}.on-yellow{fill:#141413;font-weight:600}.hop{animation:hop 2.4s ease-in-out infinite}.h1{animation-delay:.3s}.h2{animation-delay:.6s}@keyframes hop{0%,80%,100%{transform:translateY(0)}90%{transform:translateY(-1px)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <rect width="880" height="302" rx="10" fill="var(--paper)"/>
 <path d="M24 83H640" stroke="var(--muted)" stroke-width="2.5"/><path d="M24 87H640" stroke="var(--muted)" stroke-width="4" stroke-dasharray="3 9" opacity=".6"/><path d="M502 34q0-6 6-6h92q28 4 38 34v10q0 6-6 6h-124q-6 0-6-6z" fill="var(--orange)"/><path d="M604 36q18 6 26 24h-26z" fill="var(--glass)"/><text x="552" y="60" class="on" text-anchor="middle" font-size="14">SQLFluff</text>
 <path d="M494 70h10" stroke="var(--ink)" stroke-width="4"/><rect x="356" y="28" width="140" height="50" rx="6" fill="var(--orange)"/>
