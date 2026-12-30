@@ -37,10 +37,10 @@ Six of my changes have merged into [SQLFluff](https://github.com/sqlfluff/sqlflu
 
 Nine more pull requests are open and not merged yet.
 
-- **[marimo: Print cell stack traces when marimo export fails · #12623](https://github.com/marimo-team/marimo/pull/12623)**
-- **[mycli: Use sql.\* colors in history search previews · #2685](https://github.com/dbcli/mycli/pull/2685)**
-- **[mycli: Keep --format when a semicolon follows \\G · #2684](https://github.com/dbcli/mycli/pull/2684)**
-- **[marimo: Keep typed dates within start and stop in date widgets · #12622](https://github.com/marimo-team/marimo/pull/12622)**
+- **[marimo: stack traces when an export fails · #12623](https://github.com/marimo-team/marimo/pull/12623)** — Prints the full stack trace when a cell fails during `marimo export html`. Before, CI logs showed only the error message, with no line number.
+- **[mycli: your own colours in history search · #2685](https://github.com/dbcli/mycli/pull/2685)** — Makes the history search preview use the `sql.*` colours from `.myclirc`, so queries look the same there as at the prompt.
+- **[mycli: `--format` with `\G;` · #2684](https://github.com/dbcli/mycli/pull/2684)** — Keeps CSV, TSV and table output when a query run with `--execute` ends in `\G;`. The extra semicolon used to switch it to vertical output.
+- **[marimo: date limits for typed dates · #12622](https://github.com/marimo-team/marimo/pull/12622)** — Makes the date widgets apply `start` and `stop` to typed dates, not only to the calendar. An out-of-range date shows an error, and Python keeps the last valid one.
 - **[SQLFluff: Postgres prefix operators · #9853](https://github.com/sqlfluff/sqlfluff/pull/9853)** — Adds parsing for the `@`, `|/` and `||/` maths operators, and for `!!` in text search without a cast.
 - **[SQLFluff: SparkSQL generated columns · #9852](https://github.com/sqlfluff/sqlfluff/pull/9852)** — Lets generated columns use any expression, such as `GENERATED ALWAYS AS (id + 1)`, instead of only function calls.
 - **[SQLFluff: Databricks variables · #9851](https://github.com/sqlfluff/sqlfluff/pull/9851)** — Extends my SparkSQL variable support to Databricks, so `IN ${ids}` parses and the fixer no longer turns `INTERVAL ${n} DAYS` into `INTERVAL ${n} AS DAYS`.
