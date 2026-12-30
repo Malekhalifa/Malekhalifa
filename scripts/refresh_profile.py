@@ -11,11 +11,16 @@ Their descriptions live in contributions.json, keyed by "owner/repo#number"; a
 pull request without one is listed by its title. "merged_text" optionally
 replaces "text" after the merge, and repos under "exclude" are never listed.
 
-Designed for a user LaunchAgent. Standard library only.
+With --contributions, only the open-source section is refreshed. That check is
+cheap and touches git only when the section changed, so it can run every few
+minutes and pick up a merge soon after it happens.
+
+Designed for user LaunchAgents. Standard library only.
 """
 
 from __future__ import annotations
 
+import argparse
 import collections
 import datetime as dt
 import fcntl
@@ -491,7 +496,7 @@ def ensure_clean_and_synced() -> None:
         raise RuntimeError(f"git pull --ff-only failed: {(pull.stderr or pull.stdout).strip()}")
 
 
-def commit_and_push() -> bool:
+def commit_and_push(message: str = "chore: refresh profile usage charts") -> bool:
     changed = bool(git("status", "--porcelain").stdout.strip())
     if changed:
         add = git(
@@ -506,10 +511,10 @@ def commit_and_push() -> bool:
         if add.returncode != 0:
             raise RuntimeError(f"git add failed: {(add.stderr or add.stdout).strip()}")
         if git("diff", "--cached", "--quiet").returncode != 0:
-            commit = git("commit", "-m", "chore: refresh profile usage charts", timeout=120)
+            commit = git("commit", "-m", message, timeout=120)
             if commit.returncode != 0:
                 raise RuntimeError(f"git commit failed: {(commit.stderr or commit.stdout).strip()}")
-            log("Committed refreshed charts and README")
+            log(f"Committed: {message}")
         else:
             log("No staged changes after generation")
     ahead = int((git("rev-list", "--count", "origin/main..HEAD").stdout or "0").strip())
@@ -521,80 +526,107 @@ def commit_and_push() -> bool:
     return changed
 
 
-def main() -> int:
+def replace_contributions(readme: str, block: str) -> str:
+    return replace_block(readme, "<!-- contributions:start -->", "<!-- contributions:end -->", block)
+
+
+def refresh_contributions() -> None:
+    """Update only the open-source section, and only when it changed."""
+    block = fetch_contributions()
+    if not block:
+        return
+    readme = README.read_text()
+    if replace_contributions(readme, block) == readme:
+        return
+    ensure_clean_and_synced()
+    # Read again: the sync may have pulled a newer README.
+    write_if_changed(README, replace_contributions(README.read_text(), block))
+    log("Open-source section changed")
+    commit_and_push("docs: update open-source contributions")
+
+
+def refresh_all() -> None:
+    fetched = fetch_usage()
+    summary = fetched["summary"]
+    source = fetched["source"]
+    state = load_state()
+    last_read = state.get("last_read_at")
+    read_at = summary.get("readAt") or ""
+    if source == "cache" and last_read and parse_iso(read_at) <= parse_iso(last_read):
+        log(f"Cache readAt={read_at} is not newer than last refresh ({last_read}); nothing to do")
+        return
+
+    ensure_clean_and_synced()
+    days = build_days(summary)
+    facts = usage_facts(days, summary)
+    assets = generate_assets(days, summary, facts)
+    badges_block, usage_block = usage_readme_blocks(summary, facts)
+
+    readme_text = README.read_text()
+    new_readme = replace_block(readme_text, "<!-- usage-badges:start -->", "<!-- usage-badges:end -->", badges_block)
+    new_readme = replace_block(new_readme, "<!-- usage:start -->", "<!-- usage:end -->", usage_block)
+    github_stats = fetch_github_stats()
+    if github_stats:
+        new_readme = replace_block(
+            new_readme,
+            "<!-- github-stats:start -->",
+            "<!-- github-stats:end -->",
+            github_stats,
+        )
+    contributions = fetch_contributions()
+    if contributions:
+        new_readme = replace_contributions(new_readme, contributions)
+
+    # Validate before writing anything.
+    import xml.etree.ElementTree as ET
+
+    for name, svg in assets.items():
+        try:
+            ET.fromstring(svg)
+        except ET.ParseError as exc:
+            raise RuntimeError(f"generated invalid SVG {name}: {exc}") from exc
+
+    wrote = 0
+    for name, svg in assets.items():
+        if write_if_changed(FILES / name, svg):
+            wrote += 1
+    if write_if_changed(README, new_readme):
+        wrote += 1
+    log(f"Updated {wrote} file(s); total={facts['total']:,} tokens, cost=${facts['cost']:.2f}, active={facts['active']}, streak={facts['streak']}")
+    changed = commit_and_push()
+    save_state(
+        {
+            "last_read_at": read_at,
+            "source": source,
+            "last_until_day": summary.get("untilDay"),
+            "last_time_zone": summary.get("timeZone"),
+            "last_run_at": dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z"),
+            "last_changed": changed,
+        }
+    )
+    if not changed and not git("status", "--porcelain").stdout.strip():
+        log("No profile changes")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Refresh the profile README.")
+    parser.add_argument("--contributions", action="store_true", help="only refresh the open-source section")
+    args = parser.parse_args(argv)
+
     lock_fh = open(LOCK, "w")
     try:
-        fcntl.flock(lock_fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        # The frequent check can skip a turn. The full refresh runs a few times
+        # a day, so it waits for a running check instead of losing its slot.
+        fcntl.flock(lock_fh, fcntl.LOCK_EX | (fcntl.LOCK_NB if args.contributions else 0))
     except BlockingIOError:
         log("Another refresh is already running; exiting")
         return 0
 
     try:
-        fetched = fetch_usage()
-        summary = fetched["summary"]
-        source = fetched["source"]
-        state = load_state()
-        last_read = state.get("last_read_at")
-        read_at = summary.get("readAt") or ""
-        if source == "cache" and last_read and parse_iso(read_at) <= parse_iso(last_read):
-            log(f"Cache readAt={read_at} is not newer than last refresh ({last_read}); nothing to do")
-            return 0
-
-        ensure_clean_and_synced()
-        days = build_days(summary)
-        facts = usage_facts(days, summary)
-        assets = generate_assets(days, summary, facts)
-        badges_block, usage_block = usage_readme_blocks(summary, facts)
-
-        readme_text = README.read_text()
-        new_readme = replace_block(readme_text, "<!-- usage-badges:start -->", "<!-- usage-badges:end -->", badges_block)
-        new_readme = replace_block(new_readme, "<!-- usage:start -->", "<!-- usage:end -->", usage_block)
-        github_stats = fetch_github_stats()
-        if github_stats:
-            new_readme = replace_block(
-                new_readme,
-                "<!-- github-stats:start -->",
-                "<!-- github-stats:end -->",
-                github_stats,
-            )
-        contributions = fetch_contributions()
-        if contributions:
-            new_readme = replace_block(
-                new_readme,
-                "<!-- contributions:start -->",
-                "<!-- contributions:end -->",
-                contributions,
-            )
-
-        # Validate before writing anything.
-        import xml.etree.ElementTree as ET
-
-        for name, svg in assets.items():
-            try:
-                ET.fromstring(svg)
-            except ET.ParseError as exc:
-                raise RuntimeError(f"generated invalid SVG {name}: {exc}") from exc
-
-        wrote = 0
-        for name, svg in assets.items():
-            if write_if_changed(FILES / name, svg):
-                wrote += 1
-        if write_if_changed(README, new_readme):
-            wrote += 1
-        log(f"Updated {wrote} file(s); total={facts['total']:,} tokens, cost=${facts['cost']:.2f}, active={facts['active']}, streak={facts['streak']}")
-        changed = commit_and_push()
-        save_state(
-            {
-                "last_read_at": read_at,
-                "source": source,
-                "last_until_day": summary.get("untilDay"),
-                "last_time_zone": summary.get("timeZone"),
-                "last_run_at": dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z"),
-                "last_changed": changed,
-            }
-        )
-        if not changed and not git("status", "--porcelain").stdout.strip():
-            log("No profile changes")
+        if args.contributions:
+            refresh_contributions()
+        else:
+            refresh_all()
         return 0
     except Exception as exc:
         log(f"ERROR: {exc}")

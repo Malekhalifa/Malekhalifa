@@ -23,8 +23,8 @@
       "text": "Flags PostgreSQL and DuckDB joins that can't be safely rewritten with `ON`, instead of turning them into broken SQL."
     },
     "sqlfluff/sqlfluff#9760": {
-      "title": "case-insensitive ignore patterns",
-      "text": "Makes `.sqlfluffignore` ignore case on Windows and macOS, where `DATABASE/skip.sql` and `database/skip.sql` are usually the same file."
+      "title": "Case-insensitive ignore patterns",
+      "text": "Adds an option to ignore case in `.sqlfluffignore` patterns, for Windows and macOS, where `DATABASE/skip.sql` and `database/skip.sql` are usually the same file."
     },
     "marimo-team/marimo#12585": {
       "title": "relative imports in autoreload",

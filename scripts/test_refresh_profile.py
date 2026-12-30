@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -151,6 +152,63 @@ class FetchContributions(unittest.TestCase):
 class ReplaceBlock(unittest.TestCase):
     def test_body_with_backslashes_is_inserted_literally(self):
         self.assertEqual(rp.replace_block("<a>old<b>", "<a>", "<b>", r"x\_y \[z\] \1"), "<a>\nx\\_y \\[z\\] \\1\n<b>")
+
+
+class RefreshContributions(unittest.TestCase):
+    README = "intro\n<!-- contributions:start -->\nold\n<!-- contributions:end -->\noutro\n"
+
+    def refresh(self, block):
+        with tempfile.TemporaryDirectory() as tmp:
+            readme = Path(tmp) / "README.md"
+            readme.write_text(self.README)
+            with mock.patch.object(rp, "README", readme), mock.patch.object(
+                rp, "fetch_contributions", return_value=block
+            ), mock.patch.object(rp, "ensure_clean_and_synced") as sync, mock.patch.object(
+                rp, "commit_and_push"
+            ) as push, mock.patch.object(rp, "log"):
+                rp.refresh_contributions()
+            return readme.read_text(), sync.called, push.called
+
+    def test_changed_section_is_written_and_pushed(self):
+        text, synced, pushed = self.refresh("new")
+        self.assertEqual(text, self.README.replace("old", "new"))
+        self.assertTrue(synced and pushed)
+
+    def test_unchanged_section_touches_neither_git_nor_the_readme(self):
+        self.assertEqual(self.refresh("old"), (self.README, False, False))
+
+    def test_github_failure_changes_nothing(self):
+        self.assertEqual(self.refresh(None), (self.README, False, False))
+
+
+class Main(unittest.TestCase):
+    def run_main(self, args, *, locked=False):
+        with tempfile.TemporaryDirectory() as tmp:
+            lock = Path(tmp) / "lock"
+            with mock.patch.object(rp, "LOCK", lock), mock.patch.object(
+                rp, "refresh_contributions"
+            ) as light, mock.patch.object(rp, "refresh_all") as full, mock.patch.object(rp, "log"):
+                if not locked:
+                    self.assertEqual(rp.main(args), 0)
+                    return light.called, full.called
+                with open(lock, "w") as holder:
+                    rp.fcntl.flock(holder, rp.fcntl.LOCK_EX)
+                    thread = threading.Thread(target=rp.main, args=(args,))
+                    thread.start()
+                    thread.join(0.3)
+                    waiting = thread.is_alive()
+                thread.join(5)
+                return waiting, light.called, full.called
+
+    def test_flag_selects_the_contributions_only_refresh(self):
+        self.assertEqual(self.run_main(["--contributions"]), (True, False))
+        self.assertEqual(self.run_main([]), (False, True))
+
+    def test_contributions_refresh_skips_when_another_run_holds_the_lock(self):
+        self.assertEqual(self.run_main(["--contributions"], locked=True), (False, False, False))
+
+    def test_full_refresh_waits_for_the_lock_instead_of_losing_its_slot(self):
+        self.assertEqual(self.run_main([], locked=True), (True, False, True))
 
 
 class RealConfig(unittest.TestCase):
