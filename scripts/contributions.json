@@ -8,6 +8,11 @@
     "psf/black": {"name": "Black", "about": "a Python code formatter", "colour": "yellow"}
   },
   "pull_requests": {
+    "psf/black#6063": {
+      "title": "crash on several `# type: ignore` comments",
+      "kind": "crash",
+      "text": "Fixes a crash with default options when removing redundant parentheses would put two `# type: ignore` comments on one line before brackets like `f(a)(b)`."
+    },
     "psf/black#6062": {
       "title": "`await` lines one column too long",
       "kind": "crash",
