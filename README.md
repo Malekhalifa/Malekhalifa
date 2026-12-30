@@ -54,7 +54,7 @@ I use Claude Code, Codex and OpenCode in T3 Code on an 8 GB M1 MacBook Air.
 <!-- usage:start -->
 <sub>Last 30 days from T3 Code's usage scan (Dec 1 – Dec 30, 2026 UTC): 6.54B tokens across Claude Code, Codex and OpenCode; $1,676 API-equivalent and ≈$10.7K cache-read savings. 16 active days · 5-day streak.</sub>
 
-<sub>Top models: DeepSeek V4.1 Flash 4.06B · Claude Opus 5 6 1.60B · GPT-6.3 Astra 469M · GPT-6 Luna 164M · Claude Sonnet 5 6 124M.</sub>
+<sub>Top models: DeepSeek V4.1 Flash 4.06B · Claude Opus 5 6 1.61B · GPT-6.3 Astra 469M · GPT-6 Luna 164M · Claude Sonnet 5 6 124M.</sub>
 <!-- usage:end -->
 
 ### 🗺 Tech &amp; Interests Map
@@ -66,7 +66,7 @@ I use Claude Code, Codex and OpenCode in T3 Code on an 8 GB M1 MacBook Air.
 ### Project Shelf
 
 <!-- github-stats:start -->
-10 public repos · 7 stars · 1623 contributions in the last year.
+10 public repos · 7 stars · 1625 contributions in the last year.
 <!-- github-stats:end -->
 
 | ⚡️ | Project | ⚡️ | Project | ⚡️ | Project |
