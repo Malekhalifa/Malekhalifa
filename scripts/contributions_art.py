@@ -9,7 +9,8 @@ Standard library only.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from html import escape
+
+from town import document, pixels, text, themes
 
 MAX_REPOS = 6
 CAR = 5  # windows per carriage
@@ -34,18 +35,10 @@ KINDS = {
 UNKNOWN = ("muted", "", KINDS["parse"][2])
 TRAIN_COLOURS = ("orange", "blue", "purple", "green", "yellow", "red")
 
-PALETTES = {
-    "light": "--paper:#f3f0e6;--ink:#141413;--muted:#66645c;--orange:#d06a41;--blue:#4382c9;--purple:#7f4aa3;--green:#788c5d;"
-    "--yellow:#e3b341;--red:#b8413f;--on:#fff;--glass:#bcd6f0;--window:#fffdf7;--platform:#b9b4a3",
-    "dark": "--paper:#1b1b19;--ink:#faf9f5;--muted:#a5a399;--orange:#db7448;--blue:#5b95d6;--purple:#a874cc;--green:#93a878;"
-    "--yellow:#e3b341;--red:#dd6c68;--on:#141413;--glass:#33506f;--window:#141413;--platform:#57544a",
-}
-STYLE = """
-text{fill:var(--ink)}.m{fill:var(--muted)}.on{fill:var(--on);font-weight:600}.on-yellow{fill:#141413;font-weight:600}
-.hop{animation:hop 2.4s ease-in-out infinite}.h1{animation-delay:.3s}.h2{animation-delay:.6s}
-@keyframes hop{0%,80%,100%{transform:translateY(0)}90%{transform:translateY(-1px)}}
-@media (prefers-reduced-motion:reduce){.hop{animation:none}}
-"""
+STYLE = (
+    ".hop{animation:hop 2.4s ease-in-out infinite}.h1{animation-delay:.3s}.h2{animation-delay:.6s}"
+    "@keyframes hop{0%,80%,100%{transform:translateY(0)}90%{transform:translateY(-1px)}}"
+)
 
 
 @dataclass
@@ -87,10 +80,6 @@ def repos_from(prs: list[dict], config: dict) -> list[Repo]:
     return ranked
 
 
-def text(x: float, y: float, value: object, css: str = "", anchor: str = "start", size: int = 14) -> str:
-    return f'<text x="{x}" y="{y}" class="{css}" text-anchor="{anchor}" font-size="{size}">{escape(str(value))}</text>'
-
-
 def label(repo: Repo, x: float, y: float) -> str:
     """The repo name, shortened and shrunk to fit a 100px plate."""
     name = repo.name if len(repo.name) <= 16 else repo.name[:15] + "…"
@@ -104,21 +93,7 @@ def on(repo: Repo) -> str:
 
 def sprite(kind: str, x: float, y: float, size: float, css: str = "") -> str:
     colour, _, rows = KINDS.get(kind, UNKNOWN)
-    path = "".join(f"M{i} {j}h1v1h-1z" for j, row in enumerate(rows.split()) for i, c in enumerate(row) if c == "#")
-    shape = f'<path d="{path}" fill="var(--{colour})" shape-rendering="crispEdges"/>'
-    if css:
-        shape = f'<g class="{css}">{shape}</g>'
-    return f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="0 0 9 9" overflow="visible">{shape}</svg>'
-
-
-def document(height: int, title: str, body: str, theme: str) -> str:
-    title = escape(title)
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="{height}" viewBox="0 0 880 {height}" '
-        f'role="img" aria-label="{title}">\n<title>{title}</title>\n'
-        f'<style>svg{{{PALETTES[theme]};font-family:Poppins,Arial,"Helvetica Neue",sans-serif}}{STYLE}</style>\n'
-        f'<rect width="880" height="{height}" rx="10" fill="var(--paper)"/>\n{body}\n</svg>\n'
-    )
+    return pixels(rows, x, y, size, {"#": colour}, css)
 
 
 def counts(repo: Repo) -> str:
@@ -188,10 +163,10 @@ def express(repos: list[Repo], theme: str = "light") -> str:
         if kind in present:
             out.append(sprite(kind, x, y, 14) + text(x + 21, y + 12, name, "m", "start", 13))
             x += 21 + len(name) * 7 + 18
-    return document(y + 30, f"Bug trains, one per repo. {summary(repos)}", "\n".join(out), theme)
+    return document(y + 30, f"Bug trains, one per repo. {summary(repos)}", "\n".join(out), theme, style=STYLE)
 
 
 def draw(prs: list[dict], config: dict) -> dict[str, str]:
     """The picture for each GitHub theme, by file name."""
     repos = repos_from(prs, config)
-    return {"contributions-express.svg": express(repos), "contributions-express-dark.svg": express(repos, "dark")}
+    return themes("contributions-express", lambda theme: express(repos, theme))

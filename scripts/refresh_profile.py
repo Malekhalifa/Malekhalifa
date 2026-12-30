@@ -43,6 +43,7 @@ CHARTS = ROOT / "scripts" / "usage_charts"
 FILES = ROOT / "files"
 README = ROOT / "README.md"
 CONTRIBUTIONS = ROOT / "scripts" / "contributions.json"
+USAGE_ART = ("token-card.svg", "token-card-dark.svg", "token-tokens.svg", "token-tokens-dark.svg")
 CONTRIBUTION_ART = ("contributions-express.svg", "contributions-express-dark.svg")
 STATE = ROOT / ".git" / "profile-refresh-state.json"
 LOCK = ROOT / ".git" / "profile-refresh.lock"
@@ -50,9 +51,9 @@ LOCK = ROOT / ".git" / "profile-refresh.lock"
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(CHARTS))
 import contributions_art  # noqa: E402
-import pixel  # noqa: E402
 import pixelplus  # noqa: E402
 import render  # noqa: E402
+import usage_art  # noqa: E402
 
 SOURCES = ("claude", "codex", "opencode")
 MODEL_NAMES = {
@@ -278,10 +279,7 @@ def generate_assets(days: dict, summary: dict, facts: dict) -> dict[str, str]:
     until = dt.date.fromisoformat(summary["untilDay"])
     stamp = f"{until.isoformat()} {tz_name}"
     stats = pixelplus._stats(days)
-    rows = render.bucket(days, 30)
-
-    card_svg = pixelplus._build_card(days, stamp)
-    bars_svg = pixel._build_pixel(rows, stamp, False)
+    formats = {"hero": render.fmt_hero, "cost": render.compact_cost, "tokens": render.compact_tokens}
 
     hero = render.fmt_hero(stats["total"])
     cost_s = render.compact_cost(stats["cost"])
@@ -320,10 +318,7 @@ def generate_assets(days: dict, summary: dict, facts: dict) -> dict[str, str]:
             False,
         ),
     ]
-    assets = {
-        "token-card.svg": card_svg,
-        "token-tokens.svg": bars_svg,
-    }
+    assets = usage_art.draw(stats, render.nice_ticks(stats["peak"]), formats)
     for filename, label, value, vbg, vfg, icons, aria, shadow in specs:
         assets[filename] = pixelplus._badge(
             label, value, vbg, vfg, icons, aria, stamp, shadow, small=True
@@ -558,12 +553,10 @@ def commit_and_push(message: str = "chore: refresh profile usage charts") -> boo
         add = git(
             "add", "--",
             "README.md",
-            "files/token-card.svg",
-            "files/token-tokens.svg",
             "files/pixel-tokens-30d-sm.svg",
             "files/pixel-api-30d-sm.svg",
             "files/pixel-streak-sm.svg",
-            *(f"files/{name}" for name in CONTRIBUTION_ART if (FILES / name).exists()),
+            *(f"files/{name}" for name in USAGE_ART + CONTRIBUTION_ART if (FILES / name).exists()),
         )
         if add.returncode != 0:
             raise RuntimeError(f"git add failed: {(add.stderr or add.stdout).strip()}")

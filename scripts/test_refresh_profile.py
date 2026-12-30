@@ -12,7 +12,9 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import contributions_art as art  # noqa: E402
+import draw_static  # noqa: E402
 import refresh_profile as rp  # noqa: E402
+import usage_art  # noqa: E402
 
 CONFIG = {
     "exclude": ["friend/homework"],
@@ -191,6 +193,49 @@ class RefreshContributions(unittest.TestCase):
 
     def test_github_failure_changes_nothing(self):
         self.assertEqual(self.refresh(None), (self.README, "<svg/>\n", False, False))
+
+
+class UsageArt(unittest.TestCase):
+    @staticmethod
+    def draw(tokens):
+        """Draw 30 days ending today, from {days ago: {tool: tokens}}."""
+        summary = {"untilDay": "2026-01-30", "timeZone": "UTC"}
+        days = {}
+        for ago in range(30):
+            day = (rp.dt.date(2026, 1, 30) - rp.dt.timedelta(days=ago)).isoformat()
+            days[day] = {
+                s: {"total": tokens.get(ago, {}).get(s, 0), "costUSD": 0.0, "models": {}} for s in rp.SOURCES
+            }
+        return rp.generate_assets(days, summary, {})
+
+    def test_both_themes_of_every_picture_are_drawn_and_committed(self):
+        assets = self.draw({0: {"claude": 5}, 3: {"codex": 2_000_000_000, "claude": 7}})
+        self.assertLessEqual(set(rp.USAGE_ART), set(assets))
+        for name in rp.USAGE_ART:
+            ET.fromstring(assets[name])
+            self.assertIn(f"./files/{name}", rp.README.read_text())
+
+    def test_lit_windows_are_the_active_days(self):
+        svg = self.draw({0: {"claude": 5}, 3: {"codex": 9}})["token-card.svg"]
+        self.assertEqual(svg.count('height="19" rx="2" fill="var(--yellow)"'), 2)
+        self.assertIn("2 of 30 days with the lights on", svg)
+        self.assertIn("1 day in a row", svg)
+
+    def test_a_month_without_usage_is_all_parks(self):
+        assets = self.draw({})
+        self.assertIn("0 of 30 days with the lights on", assets["token-card.svg"])
+        self.assertNotIn("most on", ET.fromstring(assets["token-tokens.svg"]).get("aria-label"))
+
+    def test_axis_labels_are_not_rounded(self):
+        self.assertEqual(usage_art.axis_label(1.25e9), "1.25B")
+
+
+class StaticArt(unittest.TestCase):
+    def test_committed_files_match_the_script(self):
+        for name, svg in draw_static.draw().items():
+            ET.fromstring(svg)
+            self.assertEqual((rp.FILES / name).read_text(), svg, f"{name}: run scripts/draw_static.py")
+            self.assertIn(f"./files/{name}", rp.README.read_text())
 
 
 class ContributionsArt(unittest.TestCase):

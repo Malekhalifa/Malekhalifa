@@ -61,9 +61,15 @@ I use Claude Code, Codex and OpenCode in T3 Code on an 8 GB M1 MacBook Air.
 
 <img src="./files/claude-code-badge.svg" alt="Claude Code" /> <img src="./files/codex-badge.svg" alt="Codex" /> <img src="./files/opencode-badge.svg" alt="OpenCode" /> ![Python](https://img.shields.io/badge/Python-14354C.svg?logo=python&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6.svg?logo=typescript&logoColor=white) ![PHP](https://img.shields.io/badge/PHP-777BB4.svg?logo=php&logoColor=white)
 
-![token-card](./files/token-card.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./files/token-card-dark.svg">
+  <img src="./files/token-card.svg" alt="Token factory: total tokens in the last 30 days, a lit window for each active day, and one silo per tool filled to its share." width="100%">
+</picture>
 
-![token-bar](./files/token-tokens.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./files/token-tokens-dark.svg">
+  <img src="./files/token-tokens.svg" alt="Token city: one building per day for the last 30 days, taller with more tokens, with floors coloured by tool. Days off are parks." width="100%">
+</picture>
 
 <!-- usage:start -->
 <sub>Last 30 days from T3 Code's usage scan (Dec 1 – Dec 30, 2026 UTC): 6.54B tokens across Claude Code, Codex and OpenCode; $1,678 API-equivalent and ≈$10.7K cache-read savings. 16 active days · 5-day streak.</sub>
@@ -73,7 +79,10 @@ I use Claude Code, Codex and OpenCode in T3 Code on an 8 GB M1 MacBook Air.
 
 ### 🗺 Tech &amp; Interests Map
 
-![Tech & Interests Map](./files/tech-map.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./files/tech-map-dark.svg">
+  <img src="./files/tech-map.svg" alt="Island map: data engineering, agent engineering, full-stack, quant research, MacBook Air M1 and CS at ISET Rades, all linked to one harbour." width="100%">
+</picture>
 
 <sub>Daily driver: MacBook Air M1 · 8 GB unified memory · 4P + 4E cores · 7-core GPU · 256 GB SSD · 2560×1600 Retina · macOS 27.2.1.</sub>
 
@@ -85,8 +94,8 @@ I use Claude Code, Codex and OpenCode in T3 Code on an 8 GB M1 MacBook Air.
 
 | ⚡️ | Project | ⚡️ | Project | ⚡️ | Project |
 | :--: | :--: | :--: | :--: | :--: | :--: |
-| <img src="./files/icon-sift.svg" alt="Sift" width="28px" /> | [`sift`](https://github.com/Malekhalifa/sift) | <img src="./files/icon-qualitylab.svg" alt="QualityLab API" width="28px" /> | [`QualityLab API`](https://github.com/Malekhalifa/QualityLab-API) | <img src="./files/icon-qualitylab.svg" alt="QualityLab UI" width="28px" /> | [`QualityLab UI`](https://github.com/Malekhalifa/QualityLab-UI) |
-| <img src="./files/icon-hubble.svg" alt="HubbleMind" width="28px" /> | [`HubbleMind`](https://github.com/Malekhalifa/dynamic-data-visualization-platform) | <img src="./files/icon-techstore.svg" alt="TechStore" width="28px" /> | [`TechStore`](https://github.com/Malekhalifa/e-commerce-symfony) | <img src="./files/icon-training.svg" alt="Training Platform" width="28px" /> | [`Training Platform`](https://github.com/Tayss1r/Training_Platform) |
+| <img src="./files/icon-sift.svg" alt="Sift" width="32" /> | [`sift`](https://github.com/Malekhalifa/sift) | <img src="./files/icon-qualitylab.svg" alt="QualityLab API" width="32" /> | [`QualityLab API`](https://github.com/Malekhalifa/QualityLab-API) | <img src="./files/icon-qualitylab-ui.svg" alt="QualityLab UI" width="32" /> | [`QualityLab UI`](https://github.com/Malekhalifa/QualityLab-UI) |
+| <img src="./files/icon-hubble.svg" alt="HubbleMind" width="32" /> | [`HubbleMind`](https://github.com/Malekhalifa/dynamic-data-visualization-platform) | <img src="./files/icon-techstore.svg" alt="TechStore" width="32" /> | [`TechStore`](https://github.com/Malekhalifa/e-commerce-symfony) | <img src="./files/icon-training.svg" alt="Training Platform" width="32" /> | [`Training Platform`](https://github.com/Tayss1r/Training_Platform) |
 
 **HubbleMind** — SQL query → results grid or zoomable bar / line / pie chart; Angular 19, Chart.js, Tailwind. [Live demo](https://dynamic-data-visualization-platform.vercel.app) · **TechStore** — Symfony 7.2 shop with catalog, cart, orders and admin. · **Training Platform** — team project with courses, enrollment and roles (Symfony 7.2). · **[t3code](https://github.com/Malekhalifa/t3code)** — fork of T3 Code, the app this agent workflow runs through.
 
