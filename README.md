@@ -23,7 +23,7 @@ I built Sift in Python to make those checks repeatable. I write down the rules b
 </picture>
 
 <details>
-<summary><b>All 10 pull requests, with what each one does</b></summary>
+<summary><b>All 11 pull requests, with what each one does</b></summary>
 <br/>
 
 Six of my changes have merged into [SQLFluff](https://github.com/sqlfluff/sqlfluff), a SQL linter and formatter.
@@ -35,8 +35,9 @@ Six of my changes have merged into [SQLFluff](https://github.com/sqlfluff/sqlflu
 - **[SparkSQL variable support · #9660](https://github.com/sqlfluff/sqlfluff/pull/9660)** — SQLFluff can now parse expressions like `WHERE bar IN ${foo}`. I also added regression tests to catch the fixer inserting `AS` inside a function call. [Why unchanged SQL can hide a parser bug](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sparksql-variables.md)
 - **[URL-only comments · #9661](https://github.com/sqlfluff/sqlfluff/pull/9661)** — Teams can exempt standalone links from line-length checks while keeping the checks for prose and SQL. [How the rule handles templates and trailing comments](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sqlfluff-url-comments.md)
 
-Four more pull requests are open and not merged yet.
+Five more pull requests are open and not merged yet.
 
+- **[SQLFluff: Postgres prefix operators · #9853](https://github.com/sqlfluff/sqlfluff/pull/9853)** — Adds parsing for the `@`, `|/` and `||/` maths operators, and for `!!` in text search without a cast.
 - **[SQLFluff: SparkSQL generated columns · #9852](https://github.com/sqlfluff/sqlfluff/pull/9852)** — Lets generated columns use any expression, such as `GENERATED ALWAYS AS (id + 1)`, instead of only function calls.
 - **[SQLFluff: Databricks variables · #9851](https://github.com/sqlfluff/sqlfluff/pull/9851)** — Extends my SparkSQL variable support to Databricks, so `IN ${ids}` parses and the fixer no longer turns `INTERVAL ${n} DAYS` into `INTERVAL ${n} AS DAYS`.
 - **[marimo: relative imports in autoreload · #12585](https://github.com/marimo-team/marimo/pull/12585)** — Lets the Python notebook notice edits to files that a module loads with `from . import x`, so it marks the affected cells as stale. Absolute imports already worked.
