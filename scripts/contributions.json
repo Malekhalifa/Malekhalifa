@@ -14,6 +14,11 @@
       "kind": "wrong",
       "text": "Checks a `RUN` heredoc that starts with `#!/usr/bin/env bash` as Bash. Before, it was checked as plain `sh`, which gave false warnings."
     },
+    "psf/black#6064": {
+      "title": "format selected lines in Vim",
+      "kind": "feature",
+      "text": "Lets the Vim plugin format only the selected lines with `:'<,'>Black`. Before, `:Black` refused a range and always formatted the whole file."
+    },
     "psf/black#6063": {
       "title": "crash on several `# type: ignore` comments",
       "kind": "crash",
