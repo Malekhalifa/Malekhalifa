@@ -6,6 +6,10 @@
     "pingdotgg/t3code": {"name": "T3 Code", "about": "an app for running coding agents"}
   },
   "pull_requests": {
+    "sqlfluff/sqlfluff#9852": {
+      "title": "SparkSQL generated columns",
+      "text": "Lets generated columns use any expression, such as `GENERATED ALWAYS AS (id + 1)`, instead of only function calls."
+    },
     "sqlfluff/sqlfluff#9851": {
       "title": "Databricks variables",
       "text": "Extends my SparkSQL variable support to Databricks, so `IN ${ids}` parses and the fixer no longer turns `INTERVAL ${n} DAYS` into `INTERVAL ${n} AS DAYS`."
