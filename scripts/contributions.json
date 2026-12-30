@@ -8,6 +8,11 @@
     "psf/black": {"name": "Black", "about": "a Python code formatter", "colour": "yellow"}
   },
   "pull_requests": {
+    "psf/black#6062": {
+      "title": "`await` lines one column too long",
+      "kind": "crash",
+      "text": "Follows up #6058: fixes the same crash when `a, b = await (` is exactly one column over the limit, because Black measured the line before adding the parenthesis."
+    },
     "psf/black#6058": {
       "title": "crash on long `await` assignments",
       "kind": "crash",
