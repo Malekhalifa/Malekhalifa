@@ -6,10 +6,12 @@ import sys
 import tempfile
 import threading
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import contributions_art as art  # noqa: E402
 import refresh_profile as rp  # noqa: E402
 
 CONFIG = {
@@ -128,8 +130,11 @@ class FetchContributions(unittest.TestCase):
                 return rp.fetch_contributions(), " ".join(str(c.args[0]) for c in log.call_args_list)
 
     def test_returns_rendered_block(self):
-        block, _ = self.fetch(stdout=json.dumps([pr("acme/lint", 1, "merged")]))
+        (block, drawn), _ = self.fetch(stdout=json.dumps([pr("acme/lint", 1, "merged")]))
         self.assertIn("First fix · #1", block)
+        self.assertEqual(tuple(drawn), rp.CONTRIBUTION_ART)
+        for name in drawn:
+            self.assertIn(f"./files/{name}", block)
 
     def test_github_failure_skips_the_section(self):
         block, logged = self.fetch(returncode=1, stdout="")
@@ -157,28 +162,84 @@ class ReplaceBlock(unittest.TestCase):
 class RefreshContributions(unittest.TestCase):
     README = "intro\n<!-- contributions:start -->\nold\n<!-- contributions:end -->\noutro\n"
 
-    def refresh(self, block):
+    def refresh(self, fetched, *, on_disk="<svg/>\n"):
+        """Return (README, picture, whether git synced, whether it pushed)."""
         with tempfile.TemporaryDirectory() as tmp:
-            readme = Path(tmp) / "README.md"
+            readme, picture = Path(tmp) / "README.md", Path(tmp) / "a.svg"
             readme.write_text(self.README)
-            with mock.patch.object(rp, "README", readme), mock.patch.object(
-                rp, "fetch_contributions", return_value=block
+            if on_disk:
+                picture.write_text(on_disk)
+            with mock.patch.object(rp, "README", readme), mock.patch.object(rp, "FILES", Path(tmp)), mock.patch.object(
+                rp, "fetch_contributions", return_value=fetched
             ), mock.patch.object(rp, "ensure_clean_and_synced") as sync, mock.patch.object(
                 rp, "commit_and_push"
             ) as push, mock.patch.object(rp, "log"):
                 rp.refresh_contributions()
-            return readme.read_text(), sync.called, push.called
+            return readme.read_text(), picture.read_text(), sync.called, push.called
 
     def test_changed_section_is_written_and_pushed(self):
-        text, synced, pushed = self.refresh("new")
-        self.assertEqual(text, self.README.replace("old", "new"))
-        self.assertTrue(synced and pushed)
+        result = self.refresh(("new", {"a.svg": "<svg/>\n"}))
+        self.assertEqual(result, (self.README.replace("old", "new"), "<svg/>\n", True, True))
+
+    def test_changed_or_missing_picture_is_written_and_pushed(self):
+        for on_disk in ("<svg/>\n", None):
+            result = self.refresh(("old", {"a.svg": "<svg>2</svg>\n"}), on_disk=on_disk)
+            self.assertEqual(result, (self.README, "<svg>2</svg>\n", True, True))
 
     def test_unchanged_section_touches_neither_git_nor_the_readme(self):
-        self.assertEqual(self.refresh("old"), (self.README, False, False))
+        self.assertEqual(self.refresh(("old", {"a.svg": "<svg/>\n"})), (self.README, "<svg/>\n", False, False))
 
     def test_github_failure_changes_nothing(self):
-        self.assertEqual(self.refresh(None), (self.README, False, False))
+        self.assertEqual(self.refresh(None), (self.README, "<svg/>\n", False, False))
+
+
+class ContributionsArt(unittest.TestCase):
+    @staticmethod
+    def many(repo, merged, waiting=0, start=1):
+        return [pr(repo, start + i, "merged", created=f"2026-01-{i % 28 + 1:02}", closed=f"2026-02-{i % 28 + 1:02}") for i in range(merged)] + [
+            pr(repo, 900 + i, "open") for i in range(waiting)
+        ]
+
+    def texts(self, svg):
+        return [e.text for e in ET.fromstring(svg).iter("{http://www.w3.org/2000/svg}text")]
+
+    def test_merged_and_waiting_are_counted(self):
+        svg = art.draw(self.many("acme/lint", 2, 1), CONFIG)["contributions-express.svg"]
+        self.assertIn("1 waiting", self.texts(svg))
+        self.assertIn("Lint: 2 merged, 1 in review", svg)
+
+    def test_older_work_becomes_a_number(self):
+        drawn = art.draw(self.many("acme/lint", 24), CONFIG)
+        self.assertIn("+14", self.texts(drawn["contributions-express.svg"]))
+        full = art.draw(self.many("acme/lint", 15), CONFIG)["contributions-express.svg"]
+        self.assertFalse([t for t in self.texts(full) if t.startswith("+")])
+
+    def test_only_six_repos_are_drawn_each_in_its_own_colour(self):
+        prs = [p for i in range(9) for p in self.many(f"org/repo{i}", 9 - i if i != 1 else 1)]
+        repos = art.repos_from(prs, CONFIG)
+        self.assertEqual(len({repo.colour for repo in repos[:6]}), 6)
+        for svg in art.draw(prs, CONFIG).values():
+            texts = self.texts(svg)
+            self.assertIn("and 3 more repos", texts)
+            self.assertEqual(sum(t.startswith("repo") for t in texts), 6)
+
+    def test_configured_colour_wins(self):
+        config = {**CONFIG, "projects": {"org/b": {"name": "B", "colour": "orange"}}}
+        prs = [pr("org/a", 1, "open", created="2026-01-01"), pr("org/b", 2, "open", created="2026-01-02")]
+        self.assertEqual({r.name: r.colour for r in art.repos_from(prs, config)}["B"], "orange")
+
+    def test_everything_stays_inside_the_picture(self):
+        prs = [p for i in range(8) for p in self.many(f"org/repo{i}", 60, 9)]
+        for svg in art.draw(prs, CONFIG).values():
+            root = ET.fromstring(svg)
+            for e in root.iter():
+                self.assertTrue(0 <= float(e.get("x", 0)) <= 880, e.attrib)
+                self.assertTrue(0 <= float(e.get("y", 0)) <= float(root.get("height")), e.attrib)
+
+    def test_repo_names_are_escaped_and_shortened(self):
+        config = {**CONFIG, "projects": {"a/b": {"name": "<b>& a very long name"}}}
+        for svg in art.draw(self.many("a/b", 1), config).values():
+            self.assertIn("<b>& a very lon…", self.texts(svg))
 
 
 class RefreshAll(unittest.TestCase):
@@ -250,6 +311,7 @@ class RealConfig(unittest.TestCase):
         for key, entry in config["pull_requests"].items():
             self.assertIn(key.split("#")[0], config["projects"])
             self.assertTrue(entry["title"] and entry["text"])
+            self.assertIn(entry["kind"], art.KINDS)
 
 
 if __name__ == "__main__":

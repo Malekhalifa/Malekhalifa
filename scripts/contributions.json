@@ -1,49 +1,59 @@
 {
   "exclude": ["Tayss1r/Training_Platform"],
   "projects": {
-    "sqlfluff/sqlfluff": {"name": "SQLFluff", "about": "a SQL linter and formatter"},
-    "marimo-team/marimo": {"name": "marimo", "about": "a Python notebook"},
-    "pingdotgg/t3code": {"name": "T3 Code", "about": "an app for running coding agents"}
+    "sqlfluff/sqlfluff": {"name": "SQLFluff", "about": "a SQL linter and formatter", "colour": "orange"},
+    "marimo-team/marimo": {"name": "marimo", "about": "a Python notebook", "colour": "blue"},
+    "pingdotgg/t3code": {"name": "T3 Code", "about": "an app for running coding agents", "colour": "purple"}
   },
   "pull_requests": {
     "sqlfluff/sqlfluff#9852": {
       "title": "SparkSQL generated columns",
+      "kind": "parse",
       "text": "Lets generated columns use any expression, such as `GENERATED ALWAYS AS (id + 1)`, instead of only function calls."
     },
     "sqlfluff/sqlfluff#9851": {
       "title": "Databricks variables",
+      "kind": "parse",
       "text": "Extends my SparkSQL variable support to Databricks, so `IN ${ids}` parses and the fixer no longer turns `INTERVAL ${n} DAYS` into `INTERVAL ${n} AS DAYS`."
     },
     "sqlfluff/sqlfluff#9848": {
       "title": "Case-insensitive ignore patterns in Rust",
+      "kind": "ignored",
       "text": "Makes the Rust engine respect the ignore-case option I added in #9760. Before, `parse` could read files that the Python engine skips."
     },
     "sqlfluff/sqlfluff#9660": {
       "title": "SparkSQL variable support",
+      "kind": "parse",
       "text": "SQLFluff can now parse expressions like `WHERE bar IN ${foo}`. I also added regression tests to catch the fixer inserting `AS` inside a function call. [Why unchanged SQL can hide a parser bug](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sparksql-variables.md)"
     },
     "sqlfluff/sqlfluff#9661": {
       "title": "URL-only comments",
+      "kind": "feature",
       "text": "Teams can exempt standalone links from line-length checks while keeping the checks for prose and SQL. [How the rule handles templates and trailing comments](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sqlfluff-url-comments.md)"
     },
     "sqlfluff/sqlfluff#9772": {
       "title": "ClickHouse string values",
+      "kind": "wrong",
       "text": "Stops an automatic fix from removing the quotes around strings, which turned `DROP PARTITION 'JP'` into `DROP PARTITION JP`."
     },
     "sqlfluff/sqlfluff#9771": {
       "title": "`USING` to `ON` joins",
+      "kind": "wrong",
       "text": "Flags PostgreSQL and DuckDB joins that can't be safely rewritten with `ON`, instead of turning them into broken SQL."
     },
     "sqlfluff/sqlfluff#9760": {
       "title": "Case-insensitive ignore patterns",
+      "kind": "feature",
       "text": "Adds an option to ignore case in `.sqlfluffignore` patterns, for Windows and macOS, where `DATABASE/skip.sql` and `database/skip.sql` are usually the same file."
     },
     "marimo-team/marimo#12585": {
       "title": "relative imports in autoreload",
+      "kind": "ignored",
       "text": "Lets the Python notebook notice edits to files that a module loads with `from . import x`, so it marks the affected cells as stale. Absolute imports already worked."
     },
     "pingdotgg/t3code#64738": {
       "title": "skills and MCP servers per thread",
+      "kind": "feature",
       "text": "Proposes a read-only list of the skills and MCP servers enabled for a thread, on web, desktop and mobile.",
       "merged_text": "Adds a read-only list of the skills and MCP servers enabled for a thread, on web, desktop and mobile."
     }

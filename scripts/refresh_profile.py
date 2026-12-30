@@ -10,6 +10,8 @@ The open-source section lists public pull requests to other people's repos.
 Their descriptions live in contributions.json, keyed by "owner/repo#number"; a
 pull request without one is listed by its title. "merged_text" optionally
 replaces "text" after the merge, and repos under "exclude" are never listed.
+"kind" picks the bug that contributions_art.py draws for a pull request, and a
+project's "colour" its train.
 
 With --contributions, only the open-source section is refreshed. That check is
 cheap and touches git only when the section changed, so it can run every few
@@ -41,10 +43,13 @@ CHARTS = ROOT / "scripts" / "usage_charts"
 FILES = ROOT / "files"
 README = ROOT / "README.md"
 CONTRIBUTIONS = ROOT / "scripts" / "contributions.json"
+CONTRIBUTION_ART = ("contributions-express.svg", "contributions-express-dark.svg")
 STATE = ROOT / ".git" / "profile-refresh-state.json"
 LOCK = ROOT / ".git" / "profile-refresh.lock"
 
+sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(CHARTS))
+import contributions_art  # noqa: E402
 import pixel  # noqa: E402
 import pixelplus  # noqa: E402
 import render  # noqa: E402
@@ -408,6 +413,16 @@ def plain_title(title: str) -> str:
     return re.sub(r"`[^`]+`|[\\`*_\[\]<>]", lambda m: m[0] if len(m[0]) > 1 else "\\" + m[0], title)
 
 
+def listed_prs(prs: list[dict], config: dict) -> list[dict]:
+    """Merged and ready-to-review pull requests to repos that are not excluded."""
+    return [
+        pr
+        for pr in prs
+        if pr["repository"]["nameWithOwner"] not in config["exclude"]
+        and (pr["state"] == "merged" or (pr["state"] == "open" and not pr["isDraft"]))
+    ]
+
+
 def contributions_block(prs: list[dict], config: dict) -> str:
     projects = config["projects"]
 
@@ -425,10 +440,10 @@ def contributions_block(prs: list[dict], config: dict) -> str:
         line = f"- **[{prefix}{title} · #{pr['number']}]({pr['url']})**"
         return f"{line} — {text}" if text else line
 
-    listed = [pr for pr in prs if pr["repository"]["nameWithOwner"] not in config["exclude"]]
+    listed = listed_prs(prs, config)
     merged = sorted((pr for pr in listed if pr["state"] == "merged"), key=lambda pr: pr["closedAt"], reverse=True)
     waiting = sorted(
-        (pr for pr in listed if pr["state"] == "open" and not pr["isDraft"]),
+        (pr for pr in listed if pr["state"] == "open"),
         key=lambda pr: pr["createdAt"],
         reverse=True,
     )
@@ -458,7 +473,33 @@ def contributions_block(prs: list[dict], config: dict) -> str:
     return "\n\n".join(parts)
 
 
-def fetch_contributions() -> str | None:
+def themed_picture(name: str, alt: str) -> str:
+    """An SVG with a dark twin. GitHub picks the one that fits the visitor's GitHub theme."""
+    return (
+        "<picture>\n"
+        f'  <source media="(prefers-color-scheme: dark)" srcset="./files/{name}-dark.svg">\n'
+        f'  <img src="./files/{name}.svg" alt="{alt}" width="100%">\n'
+        "</picture>"
+    )
+
+
+def contributions_section(prs: list[dict], config: dict) -> str:
+    """The picture, with every pull request folded below: links inside an SVG don't work on GitHub."""
+    block = contributions_block(prs, config)
+    total = len(listed_prs(prs, config))
+    noun = "The pull request" if total == 1 else f"All {total} pull requests"
+    return (
+        themed_picture(
+            "contributions-express",
+            "Each repo is a train. Merged pull requests ride in the windows, open ones wait on the platform.",
+        )
+        + "\n\n"
+        f"<details>\n<summary><b>{noun}, with what each one does</b></summary>\n<br/>\n\n{block}\n\n</details>"
+    )
+
+
+def fetch_contributions() -> tuple[str, dict[str, str]] | None:
+    """Return the README section and its pictures by file name."""
     gh = shutil.which("gh") or "/opt/homebrew/bin/gh"
     try:
         config = json.loads(CONTRIBUTIONS.read_text())
@@ -473,11 +514,12 @@ def fetch_contributions() -> str | None:
         if result.returncode != 0:
             raise RuntimeError((result.stderr or result.stdout).strip()[:500])
         prs = json.loads(result.stdout)
-        block = contributions_block(prs, config)
+        block = contributions_section(prs, config)
+        art = contributions_art.draw(listed_prs(prs, config), config)
         for pr in prs:
             if f"]({pr['url']})**" in block and pr_key(pr) not in config["pull_requests"]:
                 log(f"{pr_key(pr)} has no description in contributions.json; listed by its title")
-        return block
+        return block, art
     except Exception as exc:
         log(f"Open-source contributions refresh skipped: {exc}")
         return None
@@ -521,6 +563,7 @@ def commit_and_push(message: str = "chore: refresh profile usage charts") -> boo
             "files/pixel-tokens-30d-sm.svg",
             "files/pixel-api-30d-sm.svg",
             "files/pixel-streak-sm.svg",
+            *(f"files/{name}" for name in CONTRIBUTION_ART if (FILES / name).exists()),
         )
         if add.returncode != 0:
             raise RuntimeError(f"git add failed: {(add.stderr or add.stdout).strip()}")
@@ -546,15 +589,19 @@ def replace_contributions(readme: str, block: str) -> str:
 
 def refresh_contributions() -> None:
     """Update only the open-source section, and only when it changed."""
-    block = fetch_contributions()
-    if not block:
+    fetched = fetch_contributions()
+    if not fetched:
         return
+    block, art = fetched
     readme = README.read_text()
-    if replace_contributions(readme, block) == readme:
+    drawn = {path.name: path.read_text() for name in art if (path := FILES / name).exists()}
+    if replace_contributions(readme, block) == readme and drawn == art:
         return
     ensure_clean_and_synced()
     # Read again: the sync may have pulled a newer README.
     write_if_changed(README, replace_contributions(README.read_text(), block))
+    for name, svg in art.items():
+        write_if_changed(FILES / name, svg)
     log("Open-source section changed")
     commit_and_push("docs: update open-source contributions")
 
@@ -595,7 +642,9 @@ def refresh_all() -> None:
         )
     contributions = fetch_contributions()
     if contributions:
-        new_readme = replace_contributions(new_readme, contributions)
+        block, art = contributions
+        new_readme = replace_contributions(new_readme, block)
+        assets = {**assets, **art}
 
     # Validate before writing anything.
     import xml.etree.ElementTree as ET

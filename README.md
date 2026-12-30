@@ -17,6 +17,15 @@ I built Sift in Python to make those checks repeatable. I write down the rules b
 ## Open-source contributions
 
 <!-- contributions:start -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./files/contributions-express-dark.svg">
+  <img src="./files/contributions-express.svg" alt="Each repo is a train. Merged pull requests ride in the windows, open ones wait on the platform." width="100%">
+</picture>
+
+<details>
+<summary><b>All 10 pull requests, with what each one does</b></summary>
+<br/>
+
 Six of my changes have merged into [SQLFluff](https://github.com/sqlfluff/sqlfluff), a SQL linter and formatter.
 
 - **[Case-insensitive ignore patterns in Rust · #9848](https://github.com/sqlfluff/sqlfluff/pull/9848)** — Makes the Rust engine respect the ignore-case option I added in #9760. Before, `parse` could read files that the Python engine skips.
@@ -32,6 +41,8 @@ Four more pull requests are open and not merged yet.
 - **[SQLFluff: Databricks variables · #9851](https://github.com/sqlfluff/sqlfluff/pull/9851)** — Extends my SparkSQL variable support to Databricks, so `IN ${ids}` parses and the fixer no longer turns `INTERVAL ${n} DAYS` into `INTERVAL ${n} AS DAYS`.
 - **[marimo: relative imports in autoreload · #12585](https://github.com/marimo-team/marimo/pull/12585)** — Lets the Python notebook notice edits to files that a module loads with `from . import x`, so it marks the affected cells as stale. Absolute imports already worked.
 - **[T3 Code: skills and MCP servers per thread · #64738](https://github.com/pingdotgg/t3code/pull/64738)** — Proposes a read-only list of the skills and MCP servers enabled for a thread, on web, desktop and mobile.
+
+</details>
 <!-- contributions:end -->
 
 ### <img src="./files/icon-qualitylab.svg" alt="QualityLab" width="22px" style="vertical-align: middle;" /> QualityLab
