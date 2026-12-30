@@ -37,7 +37,7 @@ Six of my changes have merged into [SQLFluff](https://github.com/sqlfluff/sqlflu
 
 Ten more pull requests are open and not merged yet.
 
-- **[black: Fix `--skip-magic-trailing-comma` crash on `a[0], b = await (c)` · #6058](https://github.com/psf/black/pull/6058)**
+- **[Black: crash on long `await` assignments · #6058](https://github.com/psf/black/pull/6058)** — Fixes a crash with `--skip-magic-trailing-comma` on long lines like `a[0], b = await (c)`, where a second formatting pass gave different code than the first.
 - **[marimo: stack traces when an export fails · #12623](https://github.com/marimo-team/marimo/pull/12623)** — Prints the full stack trace when a cell fails during `marimo export html`. Before, CI logs showed only the error message, with no line number.
 - **[mycli: your own colours in history search · #2685](https://github.com/dbcli/mycli/pull/2685)** — Makes the history search preview use the `sql.*` colours from `.myclirc`, so queries look the same there as at the prompt.
 - **[mycli: `--format` with `\G;` · #2684](https://github.com/dbcli/mycli/pull/2684)** — Keeps CSV, TSV and table output when a query run with `--execute` ends in `\G;`. The extra semicolon used to switch it to vertical output.
