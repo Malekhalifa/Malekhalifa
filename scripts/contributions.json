@@ -5,9 +5,15 @@
     "marimo-team/marimo": {"name": "marimo", "about": "a Python notebook", "colour": "blue"},
     "pingdotgg/t3code": {"name": "T3 Code", "about": "an app for running coding agents", "colour": "purple"},
     "dbcli/mycli": {"name": "mycli", "about": "a MySQL command-line client", "colour": "green"},
+    "hadolint/hadolint": {"name": "Hadolint", "about": "a Dockerfile linter", "colour": "blue"},
     "psf/black": {"name": "Black", "about": "a Python code formatter", "colour": "yellow"}
   },
   "pull_requests": {
+    "hadolint/hadolint#1346": {
+      "title": "false warnings in Bash heredocs",
+      "kind": "wrong",
+      "text": "Checks a `RUN` heredoc that starts with `#!/usr/bin/env bash` as Bash. Before, it was checked as plain `sh`, which gave false warnings."
+    },
     "psf/black#6063": {
       "title": "crash on several `# type: ignore` comments",
       "kind": "crash",
