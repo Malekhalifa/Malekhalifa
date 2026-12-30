@@ -26,8 +26,9 @@ Six of my changes have merged into [SQLFluff](https://github.com/sqlfluff/sqlflu
 - **[SparkSQL variable support · #9660](https://github.com/sqlfluff/sqlfluff/pull/9660)** — SQLFluff can now parse expressions like `WHERE bar IN ${foo}`. I also added regression tests to catch the fixer inserting `AS` inside a function call. [Why unchanged SQL can hide a parser bug](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sparksql-variables.md)
 - **[URL-only comments · #9661](https://github.com/sqlfluff/sqlfluff/pull/9661)** — Teams can exempt standalone links from line-length checks while keeping the checks for prose and SQL. [How the rule handles templates and trailing comments](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sqlfluff-url-comments.md)
 
-Two more pull requests are open and not merged yet.
+Three more pull requests are open and not merged yet.
 
+- **[SQLFluff: Databricks variables · #9851](https://github.com/sqlfluff/sqlfluff/pull/9851)** — Extends my SparkSQL variable support to Databricks, so `IN ${ids}` parses and the fixer no longer turns `INTERVAL ${n} DAYS` into `INTERVAL ${n} AS DAYS`.
 - **[marimo: relative imports in autoreload · #12585](https://github.com/marimo-team/marimo/pull/12585)** — Lets the Python notebook notice edits to files that a module loads with `from . import x`, so it marks the affected cells as stale. Absolute imports already worked.
 - **[T3 Code: skills and MCP servers per thread · #64738](https://github.com/pingdotgg/t3code/pull/64738)** — Proposes a read-only list of the skills and MCP servers enabled for a thread, on web, desktop and mobile.
 <!-- contributions:end -->
