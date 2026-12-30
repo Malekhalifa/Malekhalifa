@@ -23,7 +23,7 @@ I built Sift in Python to make those checks repeatable. I write down the rules b
 </picture>
 
 <details>
-<summary><b>All 15 pull requests, with what each one does</b></summary>
+<summary><b>All 16 pull requests, with what each one does</b></summary>
 <br/>
 
 Six of my changes have merged into [SQLFluff](https://github.com/sqlfluff/sqlfluff), a SQL linter and formatter.
@@ -35,8 +35,9 @@ Six of my changes have merged into [SQLFluff](https://github.com/sqlfluff/sqlflu
 - **[SparkSQL variable support · #9660](https://github.com/sqlfluff/sqlfluff/pull/9660)** — SQLFluff can now parse expressions like `WHERE bar IN ${foo}`. I also added regression tests to catch the fixer inserting `AS` inside a function call. [Why unchanged SQL can hide a parser bug](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sparksql-variables.md)
 - **[URL-only comments · #9661](https://github.com/sqlfluff/sqlfluff/pull/9661)** — Teams can exempt standalone links from line-length checks while keeping the checks for prose and SQL. [How the rule handles templates and trailing comments](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sqlfluff-url-comments.md)
 
-Nine more pull requests are open and not merged yet.
+Ten more pull requests are open and not merged yet.
 
+- **[black: Fix `--skip-magic-trailing-comma` crash on `a[0], b = await (c)` · #6058](https://github.com/psf/black/pull/6058)**
 - **[marimo: stack traces when an export fails · #12623](https://github.com/marimo-team/marimo/pull/12623)** — Prints the full stack trace when a cell fails during `marimo export html`. Before, CI logs showed only the error message, with no line number.
 - **[mycli: your own colours in history search · #2685](https://github.com/dbcli/mycli/pull/2685)** — Makes the history search preview use the `sql.*` colours from `.myclirc`, so queries look the same there as at the prompt.
 - **[mycli: `--format` with `\G;` · #2684](https://github.com/dbcli/mycli/pull/2684)** — Keeps CSV, TSV and table output when a query run with `--execute` ends in `\G;`. The extra semicolon used to switch it to vertical output.
