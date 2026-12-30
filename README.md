@@ -23,7 +23,7 @@ I built Sift in Python to make those checks repeatable. I write down the rules b
 </picture>
 
 <details>
-<summary><b>All 12 pull requests, with what each one does</b></summary>
+<summary><b>All 14 pull requests, with what each one does</b></summary>
 <br/>
 
 Six of my changes have merged into [SQLFluff](https://github.com/sqlfluff/sqlfluff), a SQL linter and formatter.
@@ -35,8 +35,10 @@ Six of my changes have merged into [SQLFluff](https://github.com/sqlfluff/sqlflu
 - **[SparkSQL variable support · #9660](https://github.com/sqlfluff/sqlfluff/pull/9660)** — SQLFluff can now parse expressions like `WHERE bar IN ${foo}`. I also added regression tests to catch the fixer inserting `AS` inside a function call. [Why unchanged SQL can hide a parser bug](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sparksql-variables.md)
 - **[URL-only comments · #9661](https://github.com/sqlfluff/sqlfluff/pull/9661)** — Teams can exempt standalone links from line-length checks while keeping the checks for prose and SQL. [How the rule handles templates and trailing comments](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sqlfluff-url-comments.md)
 
-Six more pull requests are open and not merged yet.
+Eight more pull requests are open and not merged yet.
 
+- **[mycli: Use sql.\* colors in history search previews · #2685](https://github.com/dbcli/mycli/pull/2685)**
+- **[mycli: Keep --format when a semicolon follows \\G · #2684](https://github.com/dbcli/mycli/pull/2684)**
 - **[marimo: Keep typed dates within start and stop in date widgets · #12622](https://github.com/marimo-team/marimo/pull/12622)**
 - **[SQLFluff: Postgres prefix operators · #9853](https://github.com/sqlfluff/sqlfluff/pull/9853)** — Adds parsing for the `@`, `|/` and `||/` maths operators, and for `!!` in text search without a cast.
 - **[SQLFluff: SparkSQL generated columns · #9852](https://github.com/sqlfluff/sqlfluff/pull/9852)** — Lets generated columns use any expression, such as `GENERATED ALWAYS AS (id + 1)`, instead of only function calls.
