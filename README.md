@@ -64,7 +64,7 @@ Final-year project at **ISET Rades**: a full-stack platform where a **six-step A
 I use Claude Code, Codex and OpenCode in T3 Code on an 8 GB M1 MacBook Air.
 
 <!-- usage-badges:start -->
-<img src="./files/pixel-tokens-30d-sm.svg" alt="6.61B tokens in the last 30 days" /> <img src="./files/pixel-api-30d-sm.svg" alt="$1,718 API-equivalent in the last 30 days" /> <img src="./files/pixel-streak-sm.svg" alt="5-day active streak" />
+<img src="./files/pixel-tokens-30d-sm.svg" alt="6.63B tokens in the last 30 days" /> <img src="./files/pixel-api-30d-sm.svg" alt="$1,727 API-equivalent in the last 30 days" /> <img src="./files/pixel-streak-sm.svg" alt="5-day active streak" />
 <!-- usage-badges:end -->
 
 <img src="./files/claude-code-badge.svg" alt="Claude Code" /> <img src="./files/codex-badge.svg" alt="Codex" /> <img src="./files/opencode-badge.svg" alt="OpenCode" /> ![Python](https://img.shields.io/badge/Python-14354C.svg?logo=python&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6.svg?logo=typescript&logoColor=white) ![PHP](https://img.shields.io/badge/PHP-777BB4.svg?logo=php&logoColor=white)
@@ -80,9 +80,9 @@ I use Claude Code, Codex and OpenCode in T3 Code on an 8 GB M1 MacBook Air.
 </picture>
 
 <!-- usage:start -->
-<sub>Last 30 days from T3 Code's usage scan (Dec 1 – Dec 30, 2026 UTC): 6.61B tokens across Claude Code, Codex and OpenCode; $1,718 API-equivalent and ≈$10.9K cache-read savings. 16 active days · 5-day streak.</sub>
+<sub>Last 30 days from T3 Code's usage scan (Dec 1 – Dec 30, 2026 UTC): 6.63B tokens across Claude Code, Codex and OpenCode; $1,727 API-equivalent and ≈$11.0K cache-read savings. 16 active days · 5-day streak.</sub>
 
-<sub>Top models: DeepSeek V4.1 Flash 4.06B · Claude Opus 5 6 1.68B · GPT-6.3 Astra 469M · GPT-6 Luna 164M · Claude Sonnet 5 6 125M.</sub>
+<sub>Top models: DeepSeek V4.1 Flash 4.06B · Claude Opus 5 6 1.70B · GPT-6.3 Astra 469M · GPT-6 Luna 164M · Claude Sonnet 5 6 125M.</sub>
 <!-- usage:end -->
 
 ### 🗺 Tech &amp; Interests Map
@@ -97,7 +97,7 @@ I use Claude Code, Codex and OpenCode in T3 Code on an 8 GB M1 MacBook Air.
 ### Project Shelf
 
 <!-- github-stats:start -->
-11 public repos · 7 stars · 1681 contributions in the last year.
+12 public repos · 7 stars · 1697 contributions in the last year.
 <!-- github-stats:end -->
 
 | ⚡️ | Project | ⚡️ | Project | ⚡️ | Project |
