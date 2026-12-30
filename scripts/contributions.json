@@ -9,6 +9,11 @@
     "psf/black": {"name": "Black", "about": "a Python code formatter", "colour": "yellow"}
   },
   "pull_requests": {
+    "hadolint/hadolint#1349": {
+      "title": "false warnings for combined licenses",
+      "kind": "wrong",
+      "text": "Accepts license labels such as `Apache-2.0 OR MIT`. Before, only a single license name was accepted, so valid labels gave a warning."
+    },
     "hadolint/hadolint#1346": {
       "title": "false warnings in Bash heredocs",
       "kind": "wrong",
