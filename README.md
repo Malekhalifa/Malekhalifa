@@ -26,18 +26,18 @@ I built Sift in Python to make those checks repeatable. I write down the rules b
 <summary><b>All 16 pull requests, with what each one does</b></summary>
 <br/>
 
-Six of my changes have merged into [SQLFluff](https://github.com/sqlfluff/sqlfluff), a SQL linter and formatter.
-
-- **[Case-insensitive ignore patterns in Rust · #9848](https://github.com/sqlfluff/sqlfluff/pull/9848)** — Makes the Rust engine respect the ignore-case option I added in #9760. Before, `parse` could read files that the Python engine skips.
-- **[`USING` to `ON` joins · #9771](https://github.com/sqlfluff/sqlfluff/pull/9771)** — Flags PostgreSQL and DuckDB joins that can't be safely rewritten with `ON`, instead of turning them into broken SQL.
-- **[Case-insensitive ignore patterns · #9760](https://github.com/sqlfluff/sqlfluff/pull/9760)** — Adds an option to ignore case in `.sqlfluffignore` patterns, for Windows and macOS, where `DATABASE/skip.sql` and `database/skip.sql` are usually the same file.
-- **[ClickHouse string values · #9772](https://github.com/sqlfluff/sqlfluff/pull/9772)** — Stops an automatic fix from removing the quotes around strings, which turned `DROP PARTITION 'JP'` into `DROP PARTITION JP`.
-- **[SparkSQL variable support · #9660](https://github.com/sqlfluff/sqlfluff/pull/9660)** — SQLFluff can now parse expressions like `WHERE bar IN ${foo}`. I also added regression tests to catch the fixer inserting `AS` inside a function call. [Why unchanged SQL can hide a parser bug](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sparksql-variables.md)
-- **[URL-only comments · #9661](https://github.com/sqlfluff/sqlfluff/pull/9661)** — Teams can exempt standalone links from line-length checks while keeping the checks for prose and SQL. [How the rule handles templates and trailing comments](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sqlfluff-url-comments.md)
-
-Ten more pull requests are open and not merged yet.
+Seven of my changes have merged into [Black](https://github.com/psf/black) (a Python code formatter) and [SQLFluff](https://github.com/sqlfluff/sqlfluff) (a SQL linter and formatter).
 
 - **[Black: crash on long `await` assignments · #6058](https://github.com/psf/black/pull/6058)** — Fixes a crash with `--skip-magic-trailing-comma` on long lines like `a[0], b = await (c)`, where a second formatting pass gave different code than the first.
+- **[SQLFluff: Case-insensitive ignore patterns in Rust · #9848](https://github.com/sqlfluff/sqlfluff/pull/9848)** — Makes the Rust engine respect the ignore-case option I added in #9760. Before, `parse` could read files that the Python engine skips.
+- **[SQLFluff: `USING` to `ON` joins · #9771](https://github.com/sqlfluff/sqlfluff/pull/9771)** — Flags PostgreSQL and DuckDB joins that can't be safely rewritten with `ON`, instead of turning them into broken SQL.
+- **[SQLFluff: Case-insensitive ignore patterns · #9760](https://github.com/sqlfluff/sqlfluff/pull/9760)** — Adds an option to ignore case in `.sqlfluffignore` patterns, for Windows and macOS, where `DATABASE/skip.sql` and `database/skip.sql` are usually the same file.
+- **[SQLFluff: ClickHouse string values · #9772](https://github.com/sqlfluff/sqlfluff/pull/9772)** — Stops an automatic fix from removing the quotes around strings, which turned `DROP PARTITION 'JP'` into `DROP PARTITION JP`.
+- **[SQLFluff: SparkSQL variable support · #9660](https://github.com/sqlfluff/sqlfluff/pull/9660)** — SQLFluff can now parse expressions like `WHERE bar IN ${foo}`. I also added regression tests to catch the fixer inserting `AS` inside a function call. [Why unchanged SQL can hide a parser bug](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sparksql-variables.md)
+- **[SQLFluff: URL-only comments · #9661](https://github.com/sqlfluff/sqlfluff/pull/9661)** — Teams can exempt standalone links from line-length checks while keeping the checks for prose and SQL. [How the rule handles templates and trailing comments](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sqlfluff-url-comments.md)
+
+Nine more pull requests are open and not merged yet.
+
 - **[marimo: stack traces when an export fails · #12623](https://github.com/marimo-team/marimo/pull/12623)** — Prints the full stack trace when a cell fails during `marimo export html`. Before, CI logs showed only the error message, with no line number.
 - **[mycli: your own colours in history search · #2685](https://github.com/dbcli/mycli/pull/2685)** — Makes the history search preview use the `sql.*` colours from `.myclirc`, so queries look the same there as at the prompt.
 - **[mycli: `--format` with `\G;` · #2684](https://github.com/dbcli/mycli/pull/2684)** — Keeps CSV, TSV and table output when a query run with `--execute` ends in `\G;`. The extra semicolon used to switch it to vertical output.
