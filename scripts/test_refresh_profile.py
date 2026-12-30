@@ -181,6 +181,39 @@ class RefreshContributions(unittest.TestCase):
         self.assertEqual(self.refresh(None), (self.README, False, False))
 
 
+class RefreshAll(unittest.TestCase):
+    def refresh(self, **statuses):
+        """Run a full refresh; return (usage was rebuilt, open-source section was refreshed, log)."""
+        sources = [{"fingerprint": {"provider": name}, "status": status} for name, status in statuses.items()]
+        summary = {"readAt": "2026-01-01T00:00:00Z", "sources": sources}
+
+        class Rebuilt(Exception):
+            pass
+
+        with mock.patch.object(rp, "fetch_usage", return_value={"source": "t3-cli", "summary": summary}), mock.patch.object(
+            rp, "load_state", return_value={}
+        ), mock.patch.object(rp, "ensure_clean_and_synced"), mock.patch.object(
+            rp, "build_days", side_effect=Rebuilt
+        ), mock.patch.object(rp, "refresh_contributions") as light, mock.patch.object(rp, "log") as log:
+            try:
+                rp.refresh_all()
+                rebuilt = False
+            except Rebuilt:
+                rebuilt = True
+            return rebuilt, light.called, " ".join(str(c.args[0]) for c in log.call_args_list)
+
+    def test_missing_source_keeps_the_usage_stats_but_refreshes_contributions(self):
+        rebuilt, light, logged = self.refresh(claude="ok", codex="ok", opencode="missing")
+        self.assertEqual((rebuilt, light), (False, True))
+        self.assertIn("opencode", logged)
+
+    def test_available_sources_refresh_the_usage_stats(self):
+        self.assertTrue(self.refresh(claude="ok", codex="partial", opencode="ok")[0])
+
+    def test_missing_source_that_is_not_charted_is_ignored(self):
+        self.assertTrue(self.refresh(claude="ok", codex="ok", opencode="ok", grok="missing")[0])
+
+
 class Main(unittest.TestCase):
     def run_main(self, args, *, locked=False):
         with tempfile.TemporaryDirectory() as tmp:

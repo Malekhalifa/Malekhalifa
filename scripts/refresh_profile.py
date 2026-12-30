@@ -15,6 +15,9 @@ With --contributions, only the open-source section is refreshed. That check is
 cheap and touches git only when the section changed, so it can run every few
 minutes and pick up a merge soon after it happens.
 
+If T3 cannot find the data of a charted provider, for example because the drive
+that holds it is unplugged, the last usage stats stay in place.
+
 Designed for user LaunchAgents. Standard library only.
 """
 
@@ -147,6 +150,17 @@ def fetch_usage() -> dict:
         summary = cache_summary()
         log(f"T3 cache summary readAt={summary.get('readAt')} ({summary.get('sinceDay')}..{summary.get('untilDay')})")
         return {"source": "cache", "summary": summary}
+
+
+def missing_sources(summary: dict) -> list[str]:
+    """Charted providers whose data T3 could not find, e.g. because an external drive is unplugged."""
+    return sorted(
+        {
+            source["fingerprint"]["provider"]
+            for source in summary.get("sources") or []
+            if source.get("status") == "missing" and source["fingerprint"]["provider"] in SOURCES
+        }
+    )
 
 
 def build_days(summary: dict) -> dict:
@@ -554,6 +568,12 @@ def refresh_all() -> None:
     read_at = summary.get("readAt") or ""
     if source == "cache" and last_read and parse_iso(read_at) <= parse_iso(last_read):
         log(f"Cache readAt={read_at} is not newer than last refresh ({last_read}); nothing to do")
+        return
+
+    missing = missing_sources(summary)
+    if missing:
+        log(f"T3 found no usage data for {', '.join(missing)}; keeping the last usage stats")
+        refresh_contributions()
         return
 
     ensure_clean_and_synced()
