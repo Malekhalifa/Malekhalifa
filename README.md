@@ -4,7 +4,7 @@
 
 ---
 
-I'm Malek, an IT student and self-taught developer in Radès, Tunisia. I work on **data correctness, quantitative research and developer tools**. I like finding the cases where code runs cleanly and the result is still wrong.
+I'm Malek, a data engineer and computer science graduate in Radès, Tunisia. I work on **data correctness, quantitative research and developer tools**. I like finding the cases where code runs cleanly and the result is still wrong.
 
 ## 🧪 [Sift](https://github.com/Malekhalifa/sift) · Testing trading ideas
 
