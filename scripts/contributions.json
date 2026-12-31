@@ -9,6 +9,11 @@
     "psf/black": {"name": "Black", "about": "a Python code formatter", "colour": "yellow"}
   },
   "pull_requests": {
+    "sqlfluff/sqlfluff#9873": {
+      "title": "DuckDB `USING KEY`",
+      "kind": "wrong",
+      "text": "Stops two layout rules from undoing each other's changes on recursive queries with `USING KEY`, which kept `fix` from settling."
+    },
     "sqlfluff/sqlfluff#9863": {
       "title": "Spacing inside values",
       "kind": "wrong",
