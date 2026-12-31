@@ -9,6 +9,11 @@
     "psf/black": {"name": "Black", "about": "a Python code formatter", "colour": "yellow"}
   },
   "pull_requests": {
+    "hadolint/hadolint#1351": {
+      "title": "missing warning for unquoted arguments",
+      "kind": "ignored",
+      "text": "Warns when an `ARG` without a default is used without quotes in a `RUN` command. Before, declaring the `ARG` hid the warning."
+    },
     "hadolint/hadolint#1349": {
       "title": "false warnings for combined licenses",
       "kind": "wrong",
