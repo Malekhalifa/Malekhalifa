@@ -9,6 +9,11 @@
     "psf/black": {"name": "Black", "about": "a Python code formatter", "colour": "yellow"}
   },
   "pull_requests": {
+    "sqlfluff/sqlfluff#9863": {
+      "title": "Spacing inside values",
+      "kind": "wrong",
+      "text": "Stops the spacing rule from splitting values in Flink, Hive, Db2 and SOQL. In Hive, it turned `my-job` into `my - job`, which changes the setting."
+    },
     "hadolint/hadolint#1351": {
       "title": "missing warning for unquoted arguments",
       "kind": "ignored",
