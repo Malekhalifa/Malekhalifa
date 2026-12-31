@@ -26,8 +26,10 @@ I built Sift in Python to make those checks repeatable. I write down the rules b
 <summary><b>All 19 pull requests, with what each one does</b></summary>
 <br/>
 
-Ten of my changes have merged into [Hadolint](https://github.com/hadolint/hadolint) (a Dockerfile linter), [Black](https://github.com/psf/black) (a Python code formatter) and [SQLFluff](https://github.com/sqlfluff/sqlfluff) (a SQL linter and formatter).
+12 of my changes have merged into [SQLFluff](https://github.com/sqlfluff/sqlfluff) (a SQL linter and formatter), [Hadolint](https://github.com/hadolint/hadolint) (a Dockerfile linter) and [Black](https://github.com/psf/black) (a Python code formatter).
 
+- **[SQLFluff: Postgres prefix operators · #9853](https://github.com/sqlfluff/sqlfluff/pull/9853)** — Adds parsing for the `@`, `|/` and `||/` maths operators, and for `!!` in text search without a cast.
+- **[SQLFluff: SparkSQL generated columns · #9852](https://github.com/sqlfluff/sqlfluff/pull/9852)** — Lets generated columns use any expression, such as `GENERATED ALWAYS AS (id + 1)`, instead of only function calls.
 - **[Hadolint: false warnings in Bash heredocs · #1346](https://github.com/hadolint/hadolint/pull/1346)** — Checks a `RUN` heredoc that starts with `#!/usr/bin/env bash` as Bash. Before, it was checked as plain `sh`, which gave false warnings.
 - **[Black: crash on several `# type: ignore` comments · #6063](https://github.com/psf/black/pull/6063)** — Fixes a crash with default options when removing redundant parentheses would put two `# type: ignore` comments on one line before brackets like `f(a)(b)`.
 - **[Black: `await` lines one column too long · #6062](https://github.com/psf/black/pull/6062)** — Follows up #6058: fixes the same crash when `a, b = await (` is exactly one column over the limit, because Black measured the line before adding the parenthesis.
@@ -39,15 +41,13 @@ Ten of my changes have merged into [Hadolint](https://github.com/hadolint/hadoli
 - **[SQLFluff: SparkSQL variable support · #9660](https://github.com/sqlfluff/sqlfluff/pull/9660)** — SQLFluff can now parse expressions like `WHERE bar IN ${foo}`. I also added regression tests to catch the fixer inserting `AS` inside a function call. [Why unchanged SQL can hide a parser bug](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sparksql-variables.md)
 - **[SQLFluff: URL-only comments · #9661](https://github.com/sqlfluff/sqlfluff/pull/9661)** — Teams can exempt standalone links from line-length checks while keeping the checks for prose and SQL. [How the rule handles templates and trailing comments](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sqlfluff-url-comments.md)
 
-Nine more pull requests are open and not merged yet.
+Seven more pull requests are open and not merged yet.
 
 - **[Hadolint: missing warning for unquoted arguments · #1351](https://github.com/hadolint/hadolint/pull/1351)** — Warns when an `ARG` without a default is used without quotes in a `RUN` command. Before, declaring the `ARG` hid the warning.
 - **[Hadolint: false warnings for combined licenses · #1349](https://github.com/hadolint/hadolint/pull/1349)** — Accepts license labels such as `Apache-2.0 OR MIT`. Before, only a single license name was accepted, so valid labels gave a warning.
 - **[Black: format selected lines in Vim · #6064](https://github.com/psf/black/pull/6064)** — Lets the Vim plugin format only the selected lines with `:'<,'>Black`. Before, `:Black` refused a range and always formatted the whole file.
 - **[mycli: your own colours in history search · #2685](https://github.com/dbcli/mycli/pull/2685)** — Makes the history search preview use the `sql.*` colours from `.myclirc`, so queries look the same there as at the prompt.
 - **[mycli: `--format` with `\G;` · #2684](https://github.com/dbcli/mycli/pull/2684)** — Keeps CSV, TSV and table output when a query run with `--execute` ends in `\G;`. The extra semicolon used to switch it to vertical output.
-- **[SQLFluff: Postgres prefix operators · #9853](https://github.com/sqlfluff/sqlfluff/pull/9853)** — Adds parsing for the `@`, `|/` and `||/` maths operators, and for `!!` in text search without a cast.
-- **[SQLFluff: SparkSQL generated columns · #9852](https://github.com/sqlfluff/sqlfluff/pull/9852)** — Lets generated columns use any expression, such as `GENERATED ALWAYS AS (id + 1)`, instead of only function calls.
 - **[marimo: relative imports in autoreload · #12585](https://github.com/marimo-team/marimo/pull/12585)** — Lets the Python notebook notice edits to files that a module loads with `from . import x`, so it marks the affected cells as stale. Absolute imports already worked.
 - **[T3 Code: skills and MCP servers per thread · #64738](https://github.com/pingdotgg/t3code/pull/64738)** — Proposes a read-only list of the skills and MCP servers enabled for a thread, on web, desktop and mobile.
 
