@@ -23,7 +23,7 @@ I built Sift in Python to make those checks repeatable. I write down the rules b
 </picture>
 
 <details>
-<summary><b>All 21 pull requests, with what each one does</b></summary>
+<summary><b>All 22 pull requests, with what each one does</b></summary>
 <br/>
 
 14 of my changes have merged into [SQLFluff](https://github.com/sqlfluff/sqlfluff) (a SQL linter and formatter), [mycli](https://github.com/dbcli/mycli) (a MySQL command-line client), [Hadolint](https://github.com/hadolint/hadolint) (a Dockerfile linter) and [Black](https://github.com/psf/black) (a Python code formatter).
@@ -43,8 +43,9 @@ I built Sift in Python to make those checks repeatable. I write down the rules b
 - **[SQLFluff: SparkSQL variable support · #9660](https://github.com/sqlfluff/sqlfluff/pull/9660)** — SQLFluff can now parse expressions like `WHERE bar IN ${foo}`. I also added regression tests to catch the fixer inserting `AS` inside a function call. [Why unchanged SQL can hide a parser bug](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sparksql-variables.md)
 - **[SQLFluff: URL-only comments · #9661](https://github.com/sqlfluff/sqlfluff/pull/9661)** — Teams can exempt standalone links from line-length checks while keeping the checks for prose and SQL. [How the rule handles templates and trailing comments](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sqlfluff-url-comments.md)
 
-Seven more pull requests are open and not merged yet.
+Eight more pull requests are open and not merged yet.
 
+- **[SQLFluff: Spark variables · #9909](https://github.com/sqlfluff/sqlfluff/pull/9909)** — Adds a `spark` style to the placeholder templater, so variables like `${var}` and `${env:VAR}` are filled in before parsing. Also fixes values for names with dots, which were ignored.
 - **[SQLFluff: Spacing inside values · #9863](https://github.com/sqlfluff/sqlfluff/pull/9863)** — Stops the spacing rule from splitting values in Flink, Hive, Db2 and SOQL. In Hive, it turned `my-job` into `my - job`, which changes the setting.
 - **[Hadolint: missing warning for unquoted arguments · #1351](https://github.com/hadolint/hadolint/pull/1351)** — Warns when an `ARG` without a default is used without quotes in a `RUN` command. Before, declaring the `ARG` hid the warning.
 - **[Hadolint: false warnings for combined licenses · #1349](https://github.com/hadolint/hadolint/pull/1349)** — Accepts license labels such as `Apache-2.0 OR MIT`. Before, only a single license name was accepted, so valid labels gave a warning.
