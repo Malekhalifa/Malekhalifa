@@ -256,7 +256,7 @@
 <rect x="806" y="322.3" width="21" height="3.7" fill="var(--orange)"/>
 <rect x="806" y="322" width="21" height="4" fill="var(--orange)"/>
 <rect x="804.5" y="319" width="24" height="4" fill="var(--roof)"/>
-<rect x="832.3" y="324.4" width="21" height="1.6" fill="var(--orange)"/>
+<rect x="832.3" y="324" width="21" height="2" fill="var(--orange)"/>
 <rect x="832.3" y="322" width="21" height="4" fill="var(--orange)"/>
 <rect x="830.8" y="319" width="24" height="4" fill="var(--roof)"/>
 <path d="M835.333 326V276M806.333 282H849.333M812.333 282v14M835.333 276L808.333 282" stroke="var(--yellow)" stroke-width="3" fill="none"/><rect x="807.3" y="295" width="10" height="8" fill="var(--roof)"/>
