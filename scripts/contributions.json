@@ -9,6 +9,11 @@
     "psf/black": {"name": "Black", "about": "a Python code formatter", "colour": "yellow"}
   },
   "pull_requests": {
+    "sqlfluff/sqlfluff#9909": {
+      "title": "Spark variables",
+      "kind": "feature",
+      "text": "Adds a `spark` style to the placeholder templater, so variables like `${var}` and `${env:VAR}` are filled in before parsing. Also fixes values for names with dots, which were ignored."
+    },
     "sqlfluff/sqlfluff#9873": {
       "title": "DuckDB `USING KEY`",
       "kind": "wrong",
