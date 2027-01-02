@@ -23,7 +23,7 @@ I built Sift in Python to make those checks repeatable. I write down the rules b
 </picture>
 
 <details>
-<summary><b>All 22 pull requests, with what each one does</b></summary>
+<summary><b>All 23 pull requests, with what each one does</b></summary>
 <br/>
 
 16 of my changes have merged into [SQLFluff](https://github.com/sqlfluff/sqlfluff) (a SQL linter and formatter), [mycli](https://github.com/dbcli/mycli) (a MySQL command-line client), [Hadolint](https://github.com/hadolint/hadolint) (a Dockerfile linter) and [Black](https://github.com/psf/black) (a Python code formatter).
@@ -45,8 +45,9 @@ I built Sift in Python to make those checks repeatable. I write down the rules b
 - **[SQLFluff: SparkSQL variable support · #9660](https://github.com/sqlfluff/sqlfluff/pull/9660)** — SQLFluff can now parse expressions like `WHERE bar IN ${foo}`. I also added regression tests to catch the fixer inserting `AS` inside a function call. [Why unchanged SQL can hide a parser bug](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sparksql-variables.md)
 - **[SQLFluff: URL-only comments · #9661](https://github.com/sqlfluff/sqlfluff/pull/9661)** — Teams can exempt standalone links from line-length checks while keeping the checks for prose and SQL. [How the rule handles templates and trailing comments](https://github.com/Malekhalifa/Malekhalifa/blob/main/notes/sqlfluff-url-comments.md)
 
-Six more pull requests are open and not merged yet.
+Seven more pull requests are open and not merged yet.
 
+- **[SQLFluff: Struct field aliases · #9922](https://github.com/sqlfluff/sqlfluff/pull/9922)** — Stops `fix` from removing a table alias that the query needs to read a struct field in Trino, Athena and Redshift.
 - **[Hadolint: missing warning for unquoted arguments · #1351](https://github.com/hadolint/hadolint/pull/1351)** — Warns when an `ARG` without a default is used without quotes in a `RUN` command. Before, declaring the `ARG` hid the warning.
 - **[Hadolint: false warnings for combined licenses · #1349](https://github.com/hadolint/hadolint/pull/1349)** — Accepts license labels such as `Apache-2.0 OR MIT`. Before, only a single license name was accepted, so valid labels gave a warning.
 - **[Black: format selected lines in Vim · #6064](https://github.com/psf/black/pull/6064)** — Lets the Vim plugin format only the selected lines with `:'<,'>Black`. Before, `:Black` refused a range and always formatted the whole file.
