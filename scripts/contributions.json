@@ -9,6 +9,11 @@
     "psf/black": {"name": "Black", "about": "a Python code formatter", "colour": "yellow"}
   },
   "pull_requests": {
+    "sqlfluff/sqlfluff#9922": {
+      "title": "Struct field aliases",
+      "kind": "wrong",
+      "text": "Stops `fix` from removing a table alias that the query needs to read a struct field in Trino, Athena and Redshift."
+    },
     "sqlfluff/sqlfluff#9909": {
       "title": "Spark variables",
       "kind": "feature",
